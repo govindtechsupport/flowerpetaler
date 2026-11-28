@@ -1,0 +1,72 @@
+<div class="fcs-featured-product-item" data-product-handle="{{ product.handle }}">
+    <figure class="fcs-thumbnail-wrapper">
+        {% assign images = product.images %}
+        <a href="{{ product.url }}" class="{% if images.size == 1 %}fcs-thumbnail-only-primary{% endif %}">
+        <img 
+            src="{{ product.featured_image | img_url: '400x' }}" 
+            alt="{{ product.title | escape }}" 
+            class="fcs-product-primary-image"
+        >
+        {% if images.size > 1 %}
+            <img 
+            src="{{ images[1] | img_url: '400x' }}" 
+            alt="{{ product.title | escape }}" 
+            class="fcs-product-secondary-image"
+            >
+        {% endif %}
+        </a>
+
+        <div class="fcs-product-badges">
+        {% if product.available == false %}
+            <div class="fcs-product-badge sold-out">{{ 'products.product.sold_out' | t }}</div>
+        {% endif %}
+        {% assign now = 'now' | date: '%s' %}
+        {% assign published = product.published_at | date: '%s' %}
+        {% assign diff = now | minus: published %}
+        {% if diff < 1209600 %}
+            <div class="fcs-product-badge new">New</div>
+        {% endif %}
+        {% if product.compare_at_price_max > product.price %}
+            {% assign discount = product.compare_at_price_max | minus: product.price | times: 100 | divided_by: product.compare_at_price_max %}
+            <div class="fcs-product-badge discount-badge">-{{ discount | round }}%</div>
+        {% endif %}
+
+        </div>
+        <div class="fcs-product-actions">
+        <button type="button" class="fcs-quickview-trigger" data-handle="{{ product.handle }}" data-handle="{{ product.handle }}"
+        data-hybridizer="{{ product.metafields.custom.hybridizer }}"
+        data-height="{{ product.metafields.custom.height }}"
+        data-size="{{ product.metafields.custom.size }}"
+        data-form="{{ product.metafields.custom.form }}"
+        data-color="{{ product.metafields.custom.color }}"
+        data-sku="{% if product.selected_or_first_available_variant.sku != blank %}{{ product.selected_or_first_available_variant.sku }}{% endif %}"
+        >
+            <svg width="16" height="16" fill="currentColor">
+            <use href="#icon-search"></use>
+            </svg>
+        </button>
+        {% comment %} <button type="button" class="fcs-cart-bth" data-product-id="{{ product.id }}">
+            <svg width="16" height="16" fill="currentColor">
+            <use href="#icon-cart"></use>
+            </svg>
+        </button> {% endcomment %}
+        {% if product.available == true %}
+              <button type="button" class="fcs-cart-bth" data-variant-id="{{ product.first_available_variant.id }}">
+                <svg width="16" height="16" fill="currentColor">
+                    <use href="#icon-cart"></use>
+                </svg>
+            </button> 
+        {% endif %}
+        </div>
+    </figure>
+
+    <div class="fcs-product-content">
+        <h2>{{ product.title }}</h2>
+        <div class="fcs-product-price">
+        <span class="new-price">{{ product.price | money }}</span>
+        {% if product.compare_at_price_max > product.price %}
+            <span class="old-price">{{ product.compare_at_price_max | money }}</span>
+        {% endif %}
+        </div>
+    </div>
+</div>

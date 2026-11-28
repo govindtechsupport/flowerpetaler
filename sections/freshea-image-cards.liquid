@@ -1,0 +1,257 @@
+{% comment %}
+  Freshea Image Cards Section
+  Allows merchants to add multiple image cards with editable image, title, subtitle, link, and link text.
+  Section supports background color, padding and margin for desktop and mobile.
+{% endcomment %}
+
+{% comment %}
+  Freshea Image Cards Section
+  Editable background color, padding, margin, and image cards.
+{% endcomment %}
+
+<section class="freshea-image-card-wrapper" 
+         style="
+           background-color: {{ section.settings.background_color }};
+           padding-top: {{ section.settings.padding_top_desktop }}px;
+           padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+           margin-top: {{ section.settings.margin_top_desktop }}px;
+           margin-bottom: {{ section.settings.margin_bottom_desktop }}px;
+         ">
+  <div class="freshea-image-card-inner page-width">
+    {% for block in section.blocks %}
+      <div class="freshea-image-card-item">
+        {% if block.settings.image %}
+          <img src="{{ block.settings.image | img_url:'800x' }}" alt="{{ block.settings.title | escape }}">
+        {% endif %}
+        <div class="freshea-image-card-content">
+          {% if block.settings.subtitle != blank %}
+            <p class="freshea-sub-heading">{{ block.settings.subtitle }}</p>
+          {% endif %}
+          {% if block.settings.title != blank %}
+            <h2>{{ block.settings.title }}</h2>
+          {% endif %}
+          {% if block.settings.link != blank %}
+            <a href="{{ block.settings.link }}">
+              <span class="link-text">{{ block.settings.link_text | default: 'Shop Now' }}</span>
+              <svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M0 7.5C0 7.21589 0.105345 6.94342 0.292861 6.74252C0.480376 6.54163 0.734701 6.42877 0.999888 6.42877H12.5846L8.29107 1.83102C8.10332 1.62987 7.99784 1.35706 7.99784 1.07259C7.99784 0.788121 8.10332 0.515304 8.29107 0.314154C8.47883 0.113005 8.73347 0 8.99899 0C9.26452 0 9.51916 0.113005 9.70692 0.314154L15.7062 6.74157C15.7994 6.84107 15.8732 6.95929 15.9236 7.08943C15.9741 7.21958 16 7.3591 16 7.5C16 7.64091 15.9741 7.78042 15.9236 7.91057C15.8732 8.04071 15.7994 8.15893 15.7062 8.25844L9.70692 14.6858C9.51916 14.887 9.26452 15 8.99899 15C8.73347 15 8.47883 14.887 8.29107 14.6858C8.10332 14.4847 7.99784 14.2119 7.99784 13.9274C7.99784 13.6429 8.10332 13.3701 8.29107 13.169L12.5846 8.57124H0.999888C0.734701 8.57124 0.480376 8.45837 0.292861 8.25748C0.105345 8.05658 0 7.78411 0 7.5Z" fill="currentcolor"/>
+              </svg>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+    .freshea-image-card-wrapper img {
+        max-width: 100%;
+        height: auto;
+        max-height: 330px;
+        width: 100%;
+        object-fit: cover;
+        transition: all 350ms ease-out;
+        vertical-align: middle;
+    }
+    .freshea-image-card-inner {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    .freshea-image-card-content p,
+    .freshea-image-card-content h2,
+    .freshea-image-card-content a {
+        margin: 0;
+        color: #fff;
+        text-decoration: none;
+        line-height: 1;
+    }
+    .freshea-image-card-content p {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+    .freshea-image-card-content h2 {
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font-weight: 500;
+        font-size: 32px;
+    }
+    .freshea-image-card-item {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        border-radius: 6px;
+    }
+    .freshea-image-card-content {
+        position: absolute;
+        left: 40px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .freshea-image-card-item::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.3);
+        z-index: 1;
+    }
+    .freshea-image-card-item:hover img {
+        transform: scale(1.08) translateX(-20px);
+    }
+    .freshea-image-card-content a {
+        font-size: 14px;
+        width: fit-content;
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        z-index: 3;
+    }
+    .freshea-image-card-content a::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -3px;
+        height: 1px;
+        width: 0;
+        transition: width 350ms linear;
+        background-color: #fff;
+        z-index: 4;
+    }
+    .freshea-image-card-content a:hover::before {
+        width: 100%;
+    }
+    .freshea-image-card-content a svg {
+        vertical-align: middle;
+        width: 12px;
+    }
+    @media screen and (max-width: 700px) {
+        .freshea-image-card-inner {
+            grid-template-columns: 1fr;
+        }
+        .freshea-image-card-item:hover img {
+            transform: scale(1.08);
+        }
+        .freshea-image-card-wrapper {
+            padding-top: {{ section.settings.padding_top_mobile }}px !important;
+            padding-bottom: {{ section.settings.padding_bottom_mobile }}px !important;
+            margin-top: {{ section.settings.margin_top_mobile }}px !important;
+            margin-bottom: {{ section.settings.margin_bottom_mobile }}px !important;
+        }
+    }
+</style>
+
+{% schema %}
+{
+  "name": "Freshea Image Cards",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "number",
+      "id": "padding_top_desktop",
+      "label": "Padding Top (Desktop, px)",
+      "default": 50
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_desktop",
+      "label": "Padding Bottom (Desktop, px)",
+      "default": 50
+    },
+    {
+      "type": "number",
+      "id": "margin_top_desktop",
+      "label": "Margin Top (Desktop, px)",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "margin_bottom_desktop",
+      "label": "Margin Bottom (Desktop, px)",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_top_mobile",
+      "label": "Padding Top (Mobile, px)",
+      "default": 30
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom (Mobile, px)",
+      "default": 30
+    },
+    {
+      "type": "number",
+      "id": "margin_top_mobile",
+      "label": "Margin Top (Mobile, px)",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "margin_bottom_mobile",
+      "label": "Margin Bottom (Mobile, px)",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Image Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Lorem ipsum dolor sit amet."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "All Dahlias"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link Text",
+          "default": "Shop Now"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Freshea Image Cards",
+      "category": "Image",
+      "blocks": [
+        { "type": "card" },
+        { "type": "card" }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

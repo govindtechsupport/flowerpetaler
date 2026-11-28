@@ -1,0 +1,273 @@
+<style>
+.fcs-filter-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+}
+.fcs-filter-wrapper label {
+    line-height: 1;
+    font-weight: 400;
+    margin: 0;
+    font-size: 12px;
+}
+.fcs-filter-wrapper input[type="checkbox"] {
+    margin: 0;
+}
+.fcs-filter-body {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+.fcs-filter-body > li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.fcs-filter-body > li:not(:last-child) {
+    margin-bottom: 8px;
+}
+.fcs-filter-header {
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-top: 1px solid #cacaca;
+    cursor: pointer;
+}
+.fcs-filter-header svg {
+    vertical-align: middle;
+    transition: transform 0.3s ease;
+}
+.fcs-filter-item .fcs-filter-body {
+    display: none;
+}
+.fcs-filter-item.fcs-filter-active .fcs-filter-body {
+    display: block;
+}
+.fcs-filter-item.fcs-filter-active .fcs-filter-header svg {
+    transform: rotate(180deg);
+}
+.fcs-filter-wrapper .fcs-filter-body {
+    padding-bottom: 16px;
+}
+
+.fcs-mobile-filter-tragger {
+      background-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #CF2A94;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: 500;
+  }
+  .fcs-filter-mobile-wrapper {
+      margin-bottom: 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+  }
+  body.fcs-mob-filter-active {
+      overflow: inherit;
+  }
+  .fcs-filter-bg {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.4);
+      z-index: 8;
+      display: none;
+  }
+  .fcs-mobile-filter-header {
+      display: none;
+      padding: 16px;
+      position: relative;
+      border-bottom: 1px solid #cacaca;
+      margin-bottom: 24px;
+  }
+  .fcs-mobile-filter-close {
+      display: none;
+      position: absolute;
+      right: 16px;
+      background-color: transparent;
+      border: none;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 0;
+  }
+  .fcs-mobile-filter-close svg {
+      width: 24px;
+      height: 24px;
+  }
+  .fcs-mobile-filter-header h2,
+  .fcs-mobile-filter-header p {
+      margin: 0;
+      line-height: 1;
+      text-align: center;
+  }
+  .fcs-mobile-filter-header h2 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      font-weight: 500;
+  }
+  .fcs-mobile-filter-header p {
+      font-size: 14px;
+  }
+  li.disabled-filter {
+    opacity: 0.5;
+  }
+  @media screen and (max-width: 767px) {
+      .fcs-filter-wrapper {
+          position: fixed;
+          top: 0;
+          right: 0;
+          bottom: 0;
+          width: 100%;
+          background: #fff;
+          z-index: 9;
+          max-width: 300px;
+          transform: translateX(300px);
+          transition: all 300ms ease-in-out;
+          overflow-y: auto;
+      }
+      .fcs-filter-wrapper.fcs-filter-mobile-active {
+          transform: translateX(0px);
+      }
+      .fcs-mobile-filter-close,
+      .fcs-mobile-filter-header {
+          display: block;
+      }
+      .fcs-collection-wrapper {
+          grid-template-columns: 1fr;
+          gap:0;
+      }
+      .fcs-shop-product-inner {
+          grid-template-columns: repeat(2,1fr);
+      }
+      .fcs-filter-mobile-wrapper {
+          display: flex;
+      }
+      .fcs-filter-header {
+          margin: 0;
+          padding: 10px 16px;
+          border: none;
+      }
+      .fcs-filter-body {
+          padding: 10px 16px 16px 16px;
+      }
+      body.fcs-mob-filter-active {
+          overflow: hidden;
+      }
+      .fcs-filter-bg.fcs-mob-filter-active {
+          display: block;
+      }
+  }
+</style>
+
+{% assign custom_filters = "Color,SIze,Height,Form,Hybridizer" | split: "," %}
+{% assign friendly_labels = "Color,Size,Height,Form,Hybridizer" | split: "," %}
+
+<div class="fcs-filter-wrapper">
+  <div class="fcs-mobile-filter-header">
+    <h2>Filter</h2>
+    <p>{{ collection.products_count }} products</p>
+    <button class="fcs-mobile-filter-close">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-lg" viewBox="0 0 16 16">
+        <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/>
+      </svg>
+    </button>
+  </div>
+
+  {%- assign availability_filter = collection.filters | where: 'label', 'Availability' | first -%}
+
+  <!-- EXPOSE MAPPING FOR JS (pretty key -> real param name) -->
+  <script>
+    window.FCS_FILTER_MAP = {
+      groups: [
+        {% for filter_label in custom_filters %}
+          {%- assign item = collection.filters | where: 'label', filter_label | first -%}
+          {% if item %}
+            {
+              alias: {{ friendly_labels[forloop.index0] | handleize | json }},
+              name: {{ item.param_name | json }}
+            }{% unless forloop.last %},{% endunless %}
+          {% endif %}
+        {% endfor %}
+      ],
+      availability: {% if availability_filter %}{ alias: "availability", name: {{ availability_filter.param_name | json }} }{% else %}null{% endif %}
+    };
+  </script>
+
+  <form id="fcs-filters" action="{{ collection.url }}" method="get">
+    {% if availability_filter %}
+      <div class="fcs-filter-item fcs-filter-active" data-alias="availability" data-param="{{ availability_filter.param_name }}">
+        <div class="fcs-filter-header">
+          <h3>{{ availability_filter.label }}</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-down" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
+          </svg>
+        </div>
+
+        <ul class="fcs-filter-body">
+          {% for v in availability_filter.values %}
+            <li class="{% unless v.count > 0 %}disabled-filter{% endunless %}">
+              <input
+                type="checkbox"
+                name="{{ availability_filter.param_name }}"
+                id="{{ availability_filter.param_name }}-{{ forloop.index }}"
+                value="{{ v.value | url_encode }}"
+                {% if v.active %}checked{% endif %}
+                {% unless v.count > 0 %}disabled{% endunless %}
+              >
+              <label for="{{ availability_filter.param_name }}-{{ forloop.index }}">
+                {{ v.label }}{% if v.count %} ({{ v.count }}){% endif %}
+              </label>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    {% for filter_label in custom_filters %}
+      {%- assign filter_item = collection.filters | where: 'label', filter_label | first -%}
+
+      {% if filter_item %}
+        {% assign has_active = false %}
+        {% for v in filter_item.values %}
+          {% if v.active %}{% assign has_active = true %}{% endif %}
+        {% endfor %}
+        <div class="fcs-filter-item {% if forloop.first or has_active %}fcs-filter-active{% endif %}"
+             data-alias="{{ friendly_labels[forloop.index0] | handleize }}"
+             data-param="{{ filter_item.param_name }}">
+          <div class="fcs-filter-header">
+            <h3>{{ friendly_labels[forloop.index0] }}</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-down" viewBox="0 0 16 16">
+              <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
+            </svg>
+          </div>
+          <ul class="fcs-filter-body">
+            {% for v in filter_item.values %}
+              <li class="{% unless v.count > 0 %}disabled-filter{% endunless %}">
+                <input
+                  type="checkbox"
+                  name="{{ filter_item.param_name }}"
+                  id="{{ filter_item.param_name }}-{{ forloop.index }}"
+                  value="{{ v.value }}"
+                  {% if v.active %}checked{% endif %}
+                  {% unless v.count > 0 %}disabled{% endunless %}
+                >
+                <label for="{{ filter_item.param_name }}-{{ forloop.index }}">
+                  {{ v.label }}{% if v.count %} ({{ v.count }}){% endif %}
+                </label>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    <noscript><button type="submit">Apply filters</button></noscript>
+  </form>
+</div>

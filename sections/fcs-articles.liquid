@@ -1,0 +1,82 @@
+{% schema %}
+{
+  "name": "FCS Blog Posts",
+  "settings": [
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Select Blog"
+    },
+    {
+      "type": "range",
+      "id": "post_limit",
+      "label": "Number of Posts",
+      "default": 3,
+      "min": 1,
+      "max": 10
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Relevant Health Articles"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "In-depth information related to the benefits of our product and more."
+    }
+  ],
+  "presets": [
+    {
+      "name": "fcs Blog Posts",
+      "category": "Blog"
+    }
+  ]
+}
+{% endschema %}
+
+<div class="fcs-post-wrapper">
+  <div class="fcs-post-inner page-width">
+    <h2 class="fcs-subtitle">{{ section.settings.subtitle }}</h2>
+    <h2 class="fcs-title">{{ section.settings.title }}</h2>
+
+    <div class="fcs-post-lists">
+      {% assign selected_blog = blogs[section.settings.blog] %}
+      {% if selected_blog.articles.size > 0 %}
+        {% for article in selected_blog.articles limit: section.settings.post_limit %}
+          <div class="fcs-post-list">
+            <div class="fcs-thumbnail">
+              {% if article.image %}
+                <img src="{{ article.image | img_url: '600x' }}" alt="{{ article.image.alt | escape }}">
+              {% endif %}
+            </div>
+            <div class="fcs-post-content">
+              <div class="fcs-post-meta-wrapper">
+                <p>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M8 2V5" stroke="#616161" stroke-width="1.5"/><path d="M16 2V5" stroke="#616161" stroke-width="1.5"/><path d="M3.5 9.08997H20.5" stroke="#616161" stroke-width="1.5"/><path d="M21 8.5V17C21 20 19.5 22 16 22H8C4.5 22 3 20 3 17V8.5C3 5.5 4.5 3.5 8 3.5H16C19.5 3.5 21 5.5 21 8.5Z" stroke="#616161" stroke-width="1.5"/><path d="M15.7 13.7H15.7" stroke="#616161" stroke-width="2"/><path d="M15.7 16.7H15.7" stroke="#616161" stroke-width="2"/><path d="M12 13.7H12" stroke="#616161" stroke-width="2"/><path d="M12 16.7H12" stroke="#616161" stroke-width="2"/><path d="M8.3 13.7H8.3" stroke="#616161" stroke-width="2"/><path d="M8.3 16.7H8.3" stroke="#616161" stroke-width="2"/></svg>
+                  <span>{{ article.published_at | date: "%B %d, %Y" }}</span>
+                </p>
+                <p>
+                  <svg width="16" height="16" fill="currentColor" class="bi bi-tag" viewBox="0 0 16 16"><path d="M6 4.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m-1 0a.5.5 0 1 0-1 0 .5.5 0 0 0 1 0"/><path d="M2 1h4.586a1 1 0 0 1 .707.293l7 7a1 1 0 0 1 0 1.414l-4.586 4.586a1 1 0 0 1-1.414 0l-7-7A1 1 0 0 1 1 6.586V2a1 1 0 0 1 1-1m0 5.586 7 7L13.586 9l-7-7H2z"/></svg>
+                  {% if article.tags.size > 0 %}
+                    <span>{{ article.tags[0] }}</span>
+                  {% else %}
+                    <span>Uncategorized</span>
+                  {% endif %}
+                </p>
+              </div>
+              <h3 class="fcs-post-title">{{ article.title }}</h3>
+              <p>{{ article.excerpt_or_content | strip_html | truncate: 120 }}</p>
+              <a href="{{ article.url }}">Continue Reading</a>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>No articles found</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+

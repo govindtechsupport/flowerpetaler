@@ -1,0 +1,121 @@
+{% comment %}
+  Featured Products Section with Quickview
+  Version: 1.0 (for Dawn theme)
+{% endcomment %}
+
+<section class="fcs-featured-products-wrapper page-width">
+    <svg style="display: none;">
+        <symbol id="icon-search" viewBox="0 0 16 16">
+            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+        </symbol>
+        <symbol id="icon-cart" viewBox="0 0 16 16">
+            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+        </symbol>
+    </svg>
+  <div class="fcs-featured-products-inner">
+    {% for product in section.settings.collection.products limit: section.settings.products_limit %}
+      <div class="fcs-featured-product-item" data-product-handle="{{ product.handle }}">
+        <figure class="fcs-thumbnail-wrapper">
+          {% assign images = product.images %}
+          <a href="{{ product.url }}" class="{% if images.size == 1 %}fcs-thumbnail-only-primary{% endif %}">
+            <img 
+              src="{{ product.featured_image | img_url: '400x' }}" 
+              alt="{{ product.title | escape }}" 
+              class="fcs-product-primary-image"
+            >
+            {% if images.size > 1 %}
+              <img 
+                src="{{ images[1] | img_url: '400x' }}" 
+                alt="{{ product.title | escape }}" 
+                class="fcs-product-secondary-image"
+              >
+            {% endif %}
+          </a>
+
+          <div class="fcs-product-badges">
+            {% if product.available == false %}
+              <div class="fcs-product-badge sold-out">{{ 'products.product.sold_out' | t }}</div>
+            {% endif %}
+            {% assign now = 'now' | date: '%s' %}
+            {% assign published = product.published_at | date: '%s' %}
+            {% assign diff = now | minus: published %}
+            {% if diff < 1209600 %}
+              <div class="fcs-product-badge new">New</div>
+            {% endif %}
+            {% if product.compare_at_price_max > product.price %}
+              {% assign discount = product.compare_at_price_max | minus: product.price | times: 100 | divided_by: product.compare_at_price_max %}
+              <div class="fcs-product-badge discount-badge">-{{ discount | round }}%</div>
+            {% endif %}
+
+          </div>
+
+          <div class="fcs-product-actions">
+            <button type="button" class="fcs-quickview-trigger" data-handle="{{ product.handle }}" data-handle="{{ product.handle }}"
+        data-hybridizer="{{ product.metafields.custom.hybridizer }}"
+        data-height="{{ product.metafields.custom.height }}"
+        data-size="{{ product.metafields.custom.size }}"
+        data-form="{{ product.metafields.custom.form }}"
+        data-color="{{ product.metafields.custom.color }}"
+      data-sku="{% if product.selected_or_first_available_variant.sku != blank %}{{ product.selected_or_first_available_variant.sku }}{% endif %}">
+              <svg width="16" height="16" fill="currentColor">
+                <use href="#icon-search"></use>
+              </svg>
+            </button>
+            {% comment %} <button type="button" class="fcs-cart-bth" data-product-id="{{ product.id }}">
+              <svg width="16" height="16" fill="currentColor">
+                <use href="#icon-cart"></use>
+              </svg>
+            </button> {% endcomment %}
+            {% if product.available == true %}
+              <button type="button" class="fcs-cart-bth" data-variant-id="{{ product.first_available_variant.id }}">
+                <svg width="16" height="16" fill="currentColor">
+                  <use href="#icon-cart"></use>
+                </svg>
+              </button>
+            {% endif %}
+          </div>
+        </figure>
+
+        <div class="fcs-product-content">
+          <h2>{{ product.title }}</h2>
+          <div class="fcs-product-price">
+            <span class="new-price">{{ product.price | money }}</span>
+            {% if product.compare_at_price_max > product.price %}
+              <span class="old-price">{{ product.compare_at_price_max | money }}</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="fcs-quickview-bg"></div>
+<div class="fcs-product-quickview-wrapper"></div>
+
+{% schema %}
+{
+  "name": "FCS Featured Products",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Choose Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "label": "Number of products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "FCS Featured Products"
+    }
+  ]
+}
+{% endschema %}

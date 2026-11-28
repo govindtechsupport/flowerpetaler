@@ -1,0 +1,356 @@
+{% comment %}
+  Custom Collection Grid with FCS Featured Product Design
+{% endcomment %}
+ <style>
+  .fcs-collection-wrapper {
+    display: grid;
+    grid-template-columns: 250px calc(100% - 280px);
+    gap: 30px;
+  }
+  .fcs-featured-products-inner {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+  }
+  @media screen and (max-width: 991px) {
+    .fcs-featured-products-inner {
+      grid-template-columns: repeat(2,1fr);
+    }
+  }
+
+  /* LOAD MORE BUTTON */
+  .fcs-load-more-btn {
+    margin: 30px auto;
+    display: block;
+    padding: 12px 22px;
+    background: #222;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 15px;
+  }
+  .fcs-load-more-btn.loading {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  #fcs-load-more { display: none; }
+ </style>
+
+<svg style="display: none;">
+  <symbol id="icon-search" viewBox="0 0 16 16">
+    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+  </symbol>
+  <symbol id="icon-cart" viewBox="0 0 16 16">
+    <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+  </symbol>
+</svg>
+
+<section class="fcs-collection-wrapper page-width"
+  id="shopify-section-{{ section.id }}"
+  data-section-id="{{ section.id }}">
+
+  <div class="fcs-collection-sidebar">
+    {% render 'fcs-collection-filters' %}
+  </div>
+
+  <div class="fcs-collection-products">
+    <div class="fcs-filter-bg"></div>
+    <div class="fcs-filter-mobile-wrapper">
+      <button class="fcs-mobile-filter-tragger">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+             class="bi bi-sliders" viewBox="0 0 16 16">
+          <path fill-rule="evenodd"
+                d="M11.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M9.05 3a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0V3zM4.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M2.05 8a2.5 2.5 0 0 1 4.9 0H16v1H6.95a2.5 2.5 0 0 1-4.9 0H0V8zm9.45 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m-2.45 1a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0v-1z"/>
+        </svg>
+        <span>Filter</span>
+      </button>
+      <span>{{ collection.products_count }} Products</span>
+    </div>
+
+    {%- paginate collection.products by 16 -%}
+
+      <div class="fcs-featured-products-inner" id="product-grid">
+        {% for product in collection.products %}
+          {% render 'fcs-product-card', product: product %}
+        {% endfor %}
+      </div>
+
+      {% if paginate.next %}
+      <button id="fcs-load-more"
+        class="fcs-load-more-btn"
+        data-next-url="{{ paginate.next.url | escape }}">
+        Load More
+      </button>
+      {% endif %}
+
+    {%- endpaginate -%}
+
+  </div>
+</section>
+
+<div class="fcs-quickview-bg"></div>
+<div class="fcs-product-quickview-wrapper"></div>
+
+
+<!-- ============================================================= -->
+<!-- =================    EXISTING FILTER SCRIPT   =============== -->
+<!-- ============================================================= -->
+
+<script>
+  (function () {
+    let form = document.getElementById('fcs-filters');        
+    const sectionEl = document.querySelector('[data-section-id]');
+    const sectionId = sectionEl ? sectionEl.dataset.sectionId : null;
+    if (!sectionId) return;
+
+    function getAliasToReal() {
+      const map = {};
+      const groups = document.querySelectorAll('.fcs-filter-item[data-alias][data-param]');
+      groups.forEach(g => { map[g.getAttribute('data-alias')] = g.getAttribute('data-param'); });
+      const avail = document.querySelector('.fcs-filter-item[data-alias="availability"][data-param]');
+      if (avail) map['availability'] = avail.getAttribute('data-param');
+      return map;
+    }
+
+    function buildRealParamsFromForm() {
+      const params = new URLSearchParams();
+      if (!form) return params;
+      new FormData(form).forEach((value, key) => {
+        if (value != null && value !== '') params.append(key, value);
+      });
+      return params;
+    }
+
+    function buildPrettyParamsFromForm() {
+      const pretty = new URLSearchParams();
+      if (!form) return pretty;
+      const groups = form.querySelectorAll('.fcs-filter-item[data-alias][data-param]');
+      groups.forEach(group => {
+        const alias = group.getAttribute('data-alias');
+        const param = group.getAttribute('data-param');
+        group.querySelectorAll(`input[name="${param}"]:checked`).forEach(inp => {
+          if (inp.value) pretty.append(alias, inp.value);
+        });
+      });
+      return pretty;
+    }
+
+    function syncFormFromPrettyParams(prettyParams) {
+      if (!form) return;
+      const groups = form.querySelectorAll('.fcs-filter-item[data-alias][data-param]');
+      groups.forEach(group => {
+        const alias = group.getAttribute('data-alias');
+        const param = group.getAttribute('data-param');
+        const wanted = prettyParams.getAll(alias).map(v => String(v).toLowerCase());
+        group.querySelectorAll(`input[name="${param}"]`).forEach(cb => {
+          const value = String(cb.value || '').toLowerCase();
+          cb.checked = wanted.includes(value);
+        });
+      });
+    }
+
+    function realParamsFromPretty(prettyParams) {
+      const map = getAliasToReal();
+      const real = new URLSearchParams();
+      for (const [alias, value] of prettyParams.entries()) {
+        const key = map[alias];
+        if (key) real.append(key, value);
+      }
+      return real;
+    }
+
+    async function render(realParams) {
+      const path = window.location.pathname;
+      const url = `${path}?section_id=${encodeURIComponent(sectionId)}&${realParams.toString()}`;
+      const res = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+      const html = await res.text();
+
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, 'text/html');
+
+      const fresh = doc.getElementById(`shopify-section-${sectionId}`) || doc.body.firstElementChild;
+      const current = document.getElementById(`shopify-section-${sectionId}`);
+      if (fresh && current) current.replaceWith(fresh);
+
+      document.body.classList.remove('fcs-mob-filter-active', 'no-scroll');
+      document.querySelector('.fcs-filter-wrapper')?.classList.remove('fcs-filter-mobile-active', 'open');
+      document.querySelector('.fcs-filter-bg')?.classList.remove('fcs-mob-filter-active', 'open');
+
+      rebind();
+    }
+
+    function pushPrettyURL(prettyParams, realParams) {
+      const path = window.location.pathname;
+      const query = prettyParams.toString();
+      const full = query ? `${path}?${query}` : path;
+      history.pushState({ fcsRealQuery: realParams.toString() }, '', full);
+    }
+
+    async function onChange() {
+      const realParams = buildRealParamsFromForm();
+      const prettyParams = buildPrettyParamsFromForm();
+      pushPrettyURL(prettyParams, realParams);
+      try { await render(realParams); } catch (e) { console.error(e); }
+    }
+
+    let t;
+    function onChangeDebounced() {
+      clearTimeout(t);
+      t = setTimeout(onChange, 120);
+    }
+
+    function rebind() {
+      form = document.getElementById('fcs-filters');
+
+      if (form) {
+        form.querySelectorAll('input[type="checkbox"]').forEach(inp => {
+          inp.removeEventListener('change', onChangeDebounced);
+          inp.addEventListener('change', onChangeDebounced);
+        });
+
+        form.querySelectorAll('.fcs-filter-header').forEach(header => {
+          header.addEventListener('click', function () {
+            this.parentElement.classList.toggle('fcs-filter-active');
+          });
+        });
+      }
+
+      const openBtn = document.querySelector('.fcs-mobile-filter-tragger');
+      const closeBtn = document.querySelector('.fcs-mobile-filter-close');
+      const bg = document.querySelector('.fcs-filter-bg');
+      const wrapper = document.querySelector('.fcs-filter-wrapper');
+
+      function close() {
+        wrapper?.classList.remove('fcs-filter-mobile-active', 'open');
+        document.body.classList.remove('fcs-mob-filter-active', 'no-scroll');
+        bg?.classList.remove('fcs-mob-filter-active', 'open');
+      }
+      function open() {
+        wrapper?.classList.add('fcs-filter-mobile-active', 'open');
+        document.body.classList.add('fcs-mob-filter-active', 'no-scroll');
+        bg?.classList.add('fcs-mob-filter-active', 'open');
+      }
+
+      openBtn?.addEventListener('click', open);
+      closeBtn?.addEventListener('click', close);
+      bg?.addEventListener('click', close);
+    }
+
+    window.addEventListener('popstate', async (ev) => {
+      const prettyParams = new URLSearchParams(window.location.search.replace(/^\?/, ''));
+      syncFormFromPrettyParams(prettyParams);
+      const realParams = ev.state?.fcsRealQuery
+        ? new URLSearchParams(ev.state.fcsRealQuery)
+        : realParamsFromPretty(prettyParams);
+      try { await render(realParams); } catch (e) { console.error(e); }
+    });
+
+    (async function init() {
+      rebind();
+      const prettyParams = new URLSearchParams(window.location.search.replace(/^\?/, ''));
+      const map = getAliasToReal();
+      if ([...prettyParams.keys()].some(k => map[k])) {
+        syncFormFromPrettyParams(prettyParams);
+        const realParams = realParamsFromPretty(prettyParams);
+        try { await render(realParams); } catch (e) { console.error(e); }
+      }
+    })();
+  })();
+</script>
+
+
+<!-- ============================================================= -->
+<!-- =====================   LOAD MORE SCRIPT   =================== -->
+<!-- ============================================================= -->
+
+<script>
+document.addEventListener('click', async function(e) {
+  const btn = e.target.closest('#fcs-load-more');
+  if (!btn) return;
+
+  btn.classList.add('loading');
+  const url = btn.dataset.nextUrl;
+  if (!url) return;
+
+  // FIX: do NOT append window.location.search — paginate.next.url already contains filters
+  const fetchUrl = url;
+
+  const res = await fetch(fetchUrl, {
+    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+  });
+  const html = await res.text();
+
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html, 'text/html');
+
+  // Extract new product items
+  const newGrid = doc.querySelector('#product-grid');
+  const newItems = newGrid ? Array.from(newGrid.children) : [];
+
+  const grid = document.getElementById('product-grid');
+  newItems.forEach(item => grid.appendChild(item));
+
+  // update load more button
+  const newBtn = doc.querySelector('#fcs-load-more');
+  if (newBtn) {
+    btn.dataset.nextUrl = newBtn.dataset.nextUrl;
+    btn.classList.remove('loading');
+  } else {
+    btn.remove();
+  }
+});
+</script>
+
+<script>
+let isLoading = false;
+
+async function loadMoreProducts() {
+  if (isLoading) return;
+  const btn = document.querySelector('#fcs-load-more');
+  if (!btn) return; // no more pages
+
+  const url = btn.dataset.nextUrl;
+  if (!url) return;
+
+  isLoading = true;
+
+  const res = await fetch(url, {
+    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+  });
+  const html = await res.text();
+
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html, 'text/html');
+
+  // New items
+  const newGrid = doc.querySelector('#product-grid');
+  const newItems = newGrid ? Array.from(newGrid.children) : [];
+
+  // Append
+  const grid = document.querySelector('#product-grid');
+  newItems.forEach(item => grid.appendChild(item));
+
+  // Update next URL
+  const newBtn = doc.querySelector('#fcs-load-more');
+  if (newBtn) {
+    btn.dataset.nextUrl = newBtn.dataset.nextUrl;
+  } else {
+    btn.remove(); // no more pages
+  }
+
+  isLoading = false;
+}
+
+// Scroll listener
+window.addEventListener('scroll', () => {
+  const btn = document.querySelector('#fcs-load-more');
+  if (!btn) return; // no more pages
+
+  const rect = btn.getBoundingClientRect();
+  // Trigger load when button is almost visible
+  if (rect.top < window.innerHeight + 200) {
+    loadMoreProducts();
+  }
+});
+</script>
