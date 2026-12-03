@@ -1,1 +1,48 @@
-{"sections":{"banner":{"type":"main-collection-banner","custom_css":["{margin-bottom: 50px !important;}","p {font-size: 16px;}",".collection-hero__title {font-size: 28px !important; margin-bottom: 10px;}"],"settings":{"show_collection_description":true,"show_collection_image":false,"color_scheme":"scheme-1"}},"rich_text_UiipkH":{"type":"rich-text","blocks":{"heading_Vm4ULG":{"type":"heading","settings":{"heading":"Dahlia Tubers","heading_size":"h2"}}},"block_order":["heading_Vm4ULG"],"disabled":true,"name":"t:sections.rich-text.presets.name","settings":{"desktop_content_position":"center","content_alignment":"center","color_scheme":"","full_width":true,"padding_top":40,"padding_bottom":64}},"product-grid":{"type":"fcs-collection-product-grid","custom_css":["{margin-bottom: 60px;}"],"settings":{}}},"order":["banner","rich_text_UiipkH","product-grid"]}
+{
+    "sections":  {
+                     "banner":  {
+                                    "type":  "collection-all-banner",
+                                    "settings":  {
+                                                     "eyebrow":  "Our collection",
+                                                     "title":  "Dahlia Tubers",
+                                                     "description":  "340 farm-grown varieties to fill your garden with color. Tap \"Notify me\" on any coming-soon bloom to hear the moment it\u0027s back."
+                                                 }
+                                },
+                     "rich_text_UiipkH":  {
+                                              "type":  "rich-text",
+                                              "blocks":  {
+                                                             "heading_Vm4ULG":  {
+                                                                                    "type":  "heading",
+                                                                                    "settings":  {
+                                                                                                     "heading":  "Dahlia Tubers",
+                                                                                                     "heading_size":  "h2"
+                                                                                                 }
+                                                                                }
+                                                         },
+                                              "block_order":  [
+                                                                  "heading_Vm4ULG"
+                                                              ],
+                                              "disabled":  true,
+                                              "name":  "t:sections.rich-text.presets.name",
+                                              "settings":  {
+                                                               "desktop_content_position":  "center",
+                                                               "content_alignment":  "center",
+                                                               "color_scheme":  "",
+                                                               "full_width":  true,
+                                                               "padding_top":  40,
+                                                               "padding_bottom":  64
+                                                           }
+                                          },
+                     "product-grid":  {
+                                          "type":  "fcs-collection-product-grid",
+                                          "settings":  {
+
+                                                       }
+                                      }
+                 },
+    "order":  [
+                  "banner",
+                  "rich_text_UiipkH",
+                  "product-grid"
+              ]
+}

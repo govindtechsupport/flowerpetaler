@@ -1,1 +1,54 @@
-{"sections":{"image_banner":{"type":"image-banner","blocks":{"heading":{"type":"heading","settings":{"heading":"Welcome to the farm!","heading_size":"h1"}},"text_E7TgBy":{"type":"text","settings":{"text":"Here is a sneak peek at what we grow.","text_style":"body"}},"button":{"type":"buttons","settings":{"button_label_1":"Shop Now","button_link_1":"shopify:\/\/collections\/all","button_style_secondary_1":true,"button_label_2":"","button_link_2":"","button_style_secondary_2":false}}},"block_order":["heading","text_E7TgBy","button"],"custom_css":["h2 {color: #fff;}"],"settings":{"image_2":"shopify:\/\/shop_images\/20250917_095451.jpg","image_overlay_opacity":40,"image_height":"large","image_behavior":"fixed","desktop_content_position":"middle-center","desktop_content_alignment":"center","show_text_box":false,"color_scheme":"scheme-4","stack_images_on_mobile":false,"mobile_content_alignment":"center","show_text_below":false}},"freshea_image_cards_hFtL7m":{"type":"freshea-image-cards","blocks":{"card_jC6Hez":{"type":"card","disabled":true,"settings":{"image":"shopify:\/\/shop_images\/River_s_Penelope_1-min.webp","subtitle":"","title":"All Dahlias","link":"shopify:\/\/collections\/all","link_text":"Shop Now"}},"card_jQqyT9":{"type":"card","disabled":true,"settings":{"image":"shopify:\/\/shop_images\/20250819_164014-min.webp","subtitle":"","title":"Collection","link":"shopify:\/\/collections","link_text":"Shop Now"}},"card_fx9e39":{"type":"card","settings":{"image":"shopify:\/\/shop_images\/20251015_143346-min.webp","subtitle":"","title":"Mystery Tubers","link":"shopify:\/\/collections\/mystery-tubers","link_text":"Shop Now"}}},"block_order":["card_jC6Hez","card_jQqyT9","card_fx9e39"],"name":"Freshea Image Cards","settings":{"background_color":"#fff7f2","padding_top_desktop":60,"padding_bottom_desktop":60,"margin_top_desktop":0,"margin_bottom_desktop":0,"padding_top_mobile":30,"padding_bottom_mobile":30,"margin_top_mobile":0,"margin_bottom_mobile":0}},"rich_text_VhPfdt":{"type":"rich-text","blocks":{"heading_WeAcjL":{"type":"heading","settings":{"heading":"Featured Products","heading_size":"h1"}},"text_Un7wY9":{"type":"text","disabled":true,"settings":{"text":"<p>Accumsan vitae pede lacus ut ullamcorper sollicitudin quisque libero<\/p>"}}},"block_order":["heading_WeAcjL","text_Un7wY9"],"custom_css":["h2 {font-size: 28px;}",".rich-text__text {margin-top: 1rem;}","p {font-weight: 400;}"],"name":"t:sections.rich-text.presets.name","settings":{"desktop_content_position":"center","content_alignment":"center","color_scheme":"","full_width":true,"padding_top":40,"padding_bottom":32}},"fcs_featured_products_8ChNw3":{"type":"fcs-featured-products","custom_css":["{padding-bottom: 50px;}"],"name":"FCS Featured Products","settings":{"collection":"featured-products","products_limit":8}},"fcs_articles_XcJdRn":{"type":"fcs-articles","name":"fcs Blog Posts","settings":{"blog":"news","post_limit":3,"subtitle":"Relevant Articles","title":"In-depth information related to the dahlias"}},"custom_liquid_ayixVi":{"type":"custom-liquid","name":"t:sections.custom-liquid.presets.name","settings":{"custom_liquid":"<style>\n#shopify-section-sections--25356657295639__header > .header-wrapper {\n    position: fixed;\n    left: 0;\n    right: 0;\n    width: 100%;\n    background: rgba(255, 255, 255, 0.5);\n    backdrop-filter: blur(4px);\n}\n#shopify-section-sections--25356657295639__header.scrolled-past-header > .header-wrapper {\n    top:0;\n}\n<\/style>","color_scheme":"","padding_top":0,"padding_bottom":0}}},"order":["image_banner","freshea_image_cards_hFtL7m","rich_text_VhPfdt","fcs_featured_products_8ChNw3","fcs_articles_XcJdRn","custom_liquid_ayixVi"]}
+{
+  "sections": {
+    "home_hero": {
+      "type": "homepage-hero",
+      "settings": {
+        "eyebrow": "Fresh from our dahlia field",
+        "title": "Welcome to the farm!",
+        "text": "Here is a sneak peek at what we grow — 340 varieties of dahlia tubers, hand-dug and labeled with love on our farm.",
+        "button_label": "Shop Now",
+        "button_link": "shopify://collections/all"
+      }
+    },
+    "home_promises": {
+      "type": "homepage-promises",
+      "blocks": {
+        "promise_1": { "type": "promise", "settings": { "title": "340 varieties", "text": "Something for every garden", "icon": "flower" } },
+        "promise_2": { "type": "promise", "settings": { "title": "Grown on our farm", "text": "Family-grown, season after season", "icon": "leaf" } },
+        "promise_3": { "type": "promise", "settings": { "title": "Ships at planting time", "text": "Timed for spring planting", "icon": "box" } },
+        "promise_4": { "type": "promise", "settings": { "title": "Labeled with care", "text": "Every tuber tagged by variety", "icon": "heart" } }
+      },
+      "block_order": ["promise_1", "promise_2", "promise_3", "promise_4"],
+      "settings": {}
+    },
+    "home_products": {
+      "type": "homepage-featured-products",
+      "settings": { "collection": "featured-products", "product_limit": 5 }
+    },
+    "home_story": {
+      "type": "homepage-story",
+      "settings": {
+        "eyebrow": "Our story",
+        "title": "From our field to your garden",
+        "text": "<p>Flower Petaler began with a few rows of dahlias and a lot of love. Today our field bursts with hundreds of varieties, and every bloom you see in our photos was grown right here on the farm.</p><p>Each autumn we dig, wash, divide and label every tuber by hand, then store them carefully so they arrive healthy and ready to grow in your garden.</p>",
+        "link_label": "About Us",
+        "link": "shopify://pages/about-us"
+      }
+    },
+    "home_restock": {
+      "type": "homepage-restock",
+      "settings": {}
+    },
+    "home_articles": {
+      "type": "homepage-articles",
+      "blocks": {
+        "article_1": { "type": "article", "settings": { "date": "October 27, 2025", "title": "Multiply your dahlia collection by dividing tubers", "text": "Dividing dahlia tubers is a reliable method for gardeners to increase their flower stock for free.", "link": "shopify://blogs/news", "link_label": "Continue reading" } },
+        "article_2": { "type": "article", "settings": { "date": "Growing tips", "title": "When and how to plant dahlia tubers", "text": "Plant after your last frost, eye facing up, about 4–6 inches deep. Here's our step-by-step planting guide.", "link": "shopify://blogs/news", "link_label": "Continue reading" } },
+        "article_3": { "type": "article", "settings": { "date": "Seasonal care", "title": "Storing dahlia tubers over winter", "text": "Lift, clean and store your tubers after the first frost so they're ready to plant again next spring.", "link": "shopify://blogs/news", "link_label": "Continue reading" } }
+      },
+      "block_order": ["article_1", "article_2", "article_3"],
+      "settings": {}
+    }
+  },
+  "order": ["home_hero", "home_promises", "home_products", "home_story", "home_restock", "home_articles"]
+}

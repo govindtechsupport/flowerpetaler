@@ -1,89 +1,19 @@
-<style>
-    .about-section-inner {
-        padding-top: 50px;
-        padding-bottom: 50px;
-    }
-    .about-section-inner,
-    .about-image-grid {
-        display: flex;
-        gap: 16px;
-        align-items: center;
-    }
-    .about-section-inner > div,
-    .about-image-grid > * {
-        flex-shrink: 0;
-        flex-grow: 0;
-        width: calc(50% - 8px);
-    }
-    .about-content-wrapper {
-        max-width: 400px;
-        margin: 0 auto;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-    .about-section-wrapper p,
-    .about-section-wrapper h2,
-    .about-section-wrapper h3 {
-        margin: 0;
-    }
-    .about-section-wrapper h2,
-    .about-section-wrapper h3 {
-        font-weight: 500;
-        line-height: 1;
-    }
-    .about-section-wrapper h3 {
-        font-size: 14px;
-        text-transform: uppercase;
-    }
-    .about-section-wrapper h2 {
-        font-size: 28px;
-        margin-bottom: 10px;
-    }
-    .about-section-wrapper img{
-        vertical-align: middle;
-        width: 100%;
-        height: auto;
-        max-width: 100%;
-        border-radius: 16px;
-    }
-    .about-image-grid > div:first-child img{
-        max-height: 480px;
-        object-fit: cover;
-    }
-    .about-image-grid > div:last-child {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-    }
-    .about-content-wrapper p {
-        color: #666666;
-        line-height: 1.4;
-    }
-    @media screen and (max-width: 767px) {
-        .about-section-inner > div {
-            width: 100%;
-        }
-        .about-section-inner {
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-    }
-</style>
-<div class="about-section-wrapper container page-width">
+{{ 'homepage-redesign.css' | asset_url | stylesheet_tag }}
+{{ 'about-page.css' | asset_url | stylesheet_tag }}
+<section class="about-section-wrapper fp-homepage">
   <div class="about-section-inner">
     <div class="about-image-grid">
       <div>
         {% if section.settings.image1 %}
-          <img src="{{ section.settings.image1 | img_url: '' }}" alt="{{ section.settings.image1.alt | escape }}" class="scroll-trigger animate--slide-in" style="--animation-order:1">
+          <img src="{{ section.settings.image1 | image_url: width: 900 }}" width="{{ section.settings.image1.width }}" height="{{ section.settings.image1.height }}" alt="{{ section.settings.image1.alt | default: section.settings.heading | escape }}" loading="lazy" class="about-image about-image--feature scroll-trigger animate--slide-in" style="--animation-order:1">
         {% endif %}
       </div>
       <div>
         {% if section.settings.image2 %}
-          <img src="{{ section.settings.image2 | img_url: '' }}" alt="{{ section.settings.image2.alt | escape }}" class="scroll-trigger animate--slide-in" style="--animation-order:2">
+          <img src="{{ section.settings.image2 | image_url: width: 700 }}" width="{{ section.settings.image2.width }}" height="{{ section.settings.image2.height }}" alt="{{ section.settings.image2.alt | default: section.settings.heading | escape }}" loading="lazy" class="about-image scroll-trigger animate--slide-in" style="--animation-order:2">
         {% endif %}
         {% if section.settings.image3 %}
-          <img src="{{ section.settings.image3 | img_url: '' }}" alt="{{ section.settings.image3.alt | escape }}" class="scroll-trigger animate--slide-in" style="--animation-order:3">
+          <img src="{{ section.settings.image3 | image_url: width: 700 }}" width="{{ section.settings.image3.width }}" height="{{ section.settings.image3.height }}" alt="{{ section.settings.image3.alt | default: section.settings.heading | escape }}" loading="lazy" class="about-image scroll-trigger animate--slide-in" style="--animation-order:3">
         {% endif %}
       </div>
     </div>
@@ -104,7 +34,7 @@
       </div>
     </div>
   </div>
-</div>
+</section>
 
 {% schema %}
 {

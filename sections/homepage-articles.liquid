@@ -1,0 +1,21 @@
+{% comment %}
+  Garden journal cards for the home page, configured as repeatable blocks.
+  @example
+  <!-- Add one article block for each journal item shown in this section. -->
+{% endcomment %}
+{{ 'homepage-redesign.css' | asset_url | stylesheet_tag }}
+<div class="fp-homepage"><section class="fp-articles"><div class="fp-section__container">
+  <header class="fp-section__heading"><p class="fp-eyebrow">{{ section.settings.eyebrow | escape }}</p><h2>{{ section.settings.title | escape }}</h2><p class="fp-section__description">{{ section.settings.description | escape }}</p></header>
+  <div class="fp-article-grid">{% assign journal_image_index = 0 %}{% for block in section.blocks %}{% assign journal_image_index = journal_image_index | plus: 1 %}<article class="fp-article-card" {{ block.shopify_attributes }}>
+    {% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 720 | image_tag: class: 'fp-article-card__image', widths: '360, 540, 720', sizes: '(min-width: 990px) 33vw, 90vw', loading: 'lazy', alt: block.settings.image.alt | default: block.settings.title }}{% else %}{% case journal_image_index %}{% when 1 %}<img class="fp-article-card__image" src="{{ 'c19d63628b4cccc0f732ab7d0d9bc5ec.jpg' | asset_url }}" width="600" height="400" loading="lazy" alt="Two peach dahlia blooms">{% when 2 %}<img class="fp-article-card__image" src="{{ '4367adca377e19569fae09978cc55c27.jpg' | asset_url }}" width="600" height="400" loading="lazy" alt="Dahlia plants growing in the field">{% else %}<img class="fp-article-card__image" src="{{ '1b6a4cbe0d2ee641d8a5555de71fd0fa.jpg' | asset_url }}" width="600" height="400" loading="lazy" alt="Peach dahlia bloom">{% endcase %}{% endif %}
+    <div class="fp-article-card__content">
+      {% if block.settings.date != blank %}<p class="fp-article-card__date">{{ block.settings.date | escape }}</p>{% endif %}
+      <h3 class="fp-article-card__title">{{ block.settings.title | escape }}</h3>
+      <p class="fp-article-card__excerpt">{{ block.settings.text | escape }}</p>
+      {% if block.settings.link_label != blank %}<a class="fp-article-card__link" href="{{ block.settings.link | default: routes.blogs_url }}">{{ block.settings.link_label | escape }} <span aria-hidden="true">→</span></a>{% endif %}
+    </div>
+  </article>{% endfor %}</div>
+</div></section></div>
+{% schema %}
+{"name":"Home journal articles","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"From the garden journal"},{"type":"text","id":"title","label":"Heading","default":"Relevant Articles"},{"type":"text","id":"description","label":"Description","default":"In-depth information related to the dahlias"}],"blocks":[{"type":"article","name":"Journal card","settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"date","label":"Published date or category","default":"October 27, 2025"},{"type":"text","id":"title","label":"Title","default":"Multiply your dahlia collection by dividing tubers"},{"type":"textarea","id":"text","label":"Excerpt","default":"Dividing dahlia tubers is a reliable method for gardeners to increase their flower stock for free."},{"type":"url","id":"link","label":"Article link"},{"type":"text","id":"link_label","label":"Link label","default":"Continue reading"}]}],"max_blocks":6,"presets":[{"name":"Home journal articles","blocks":[{"type":"article"},{"type":"article"},{"type":"article"}]}]}
+{% endschema %}

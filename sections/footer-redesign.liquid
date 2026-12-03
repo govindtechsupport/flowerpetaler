@@ -1,0 +1,54 @@
+{{ 'footer-redesign.css' | asset_url | stylesheet_tag }}
+<footer class="fp-footer fp-homepage">
+  <div class="fp-footer__main page-width">
+    <div class="fp-footer__brand">
+      <a href="{{ routes.root_url }}" class="fp-footer__logo" aria-label="{{ shop.name | escape }}">
+        {% if settings.logo != blank %}{{ settings.logo | image_url: width: 240 | image_tag: widths: '120, 180, 240', sizes: '120px', loading: 'lazy', alt: shop.name }}{% else %}<span>{{ shop.name }}</span>{% endif %}
+      </a>
+      <p>Farm-grown dahlia tubers, hand-dug, divided and labeled with love.</p>
+    </div>
+
+    <nav class="fp-footer__nav" aria-label="Shop">
+      <h2>Shop</h2>
+      <a href="{{ routes.all_products_collection_url }}">Dahlias</a>
+      <a href="{{ routes.collections_url }}">Collections</a>
+      <a href="{{ routes.gift_card_url }}">Gift Certificates</a>
+      <a href="/collections/csa-summer-flower-subscription">CSA Summer Flower Subscription</a>
+    </nav>
+
+    <nav class="fp-footer__nav" aria-label="Info">
+      <h2>Info</h2>
+      <a href="/pages/shipping">Shipping</a>
+      <a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}">Terms &amp; Conditions</a>
+      <a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">Privacy Policy</a>
+      <a href="{{ routes.contact_url }}">Contact</a>
+    </nav>
+
+    <div class="fp-footer__subscribe">
+      <h2>Subscribe to our emails</h2>
+      {% form 'customer', id: 'FooterRedesignForm', class: 'fp-footer__form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label class="visually-hidden" for="FooterRedesignEmail">Email</label>
+        <input id="FooterRedesignEmail" type="email" name="contact[email]" autocomplete="email" placeholder="you@example.com" required>
+        <button type="submit" aria-label="Subscribe"><span aria-hidden="true">→</span></button>
+      {% endform %}
+      {% if form.errors %}<p class="fp-footer__message" role="alert">{{ form.errors.messages.email }}</p>{% elsif form.posted_successfully? %}<p class="fp-footer__message" role="status">Thanks for subscribing.</p>{% endif %}
+      <div class="fp-footer__social-row">
+        {% if section.settings.show_social %}{% render 'social-icons', class: 'fp-footer__social' %}{% endif %}
+        {% if shop.features.follow_on_shop? and section.settings.enable_follow_on_shop %}<div class="fp-footer__follow">{{ shop | login_button: action: 'follow' }}</div>{% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="fp-footer__bottom page-width">
+    <small>© {{ 'now' | date: '%Y' }} {{ shop.name }}</small>
+    {% if section.settings.payment_enable %}
+      <ul class="fp-footer__payments" role="list" aria-label="Payment methods">
+        {% for type in shop.enabled_payment_types %}<li>{{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</footer>
+{% schema %}
+{"name":"Footer redesign","settings":[{"type":"checkbox","id":"show_social","label":"Show social links","default":true},{"type":"checkbox","id":"enable_follow_on_shop","label":"Show Follow on Shop","default":true},{"type":"checkbox","id":"payment_enable","label":"Show payment icons","default":true}],"presets":[{"name":"Footer redesign"}]}
+{% endschema %}

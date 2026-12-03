@@ -1,0 +1,33 @@
+{% comment %}
+  Homepage hero section for the Flower Petaler landing page.
+  @example
+  <!-- Add editable introduction copy and flower imagery above the home page content. -->
+{% endcomment %}
+{{ 'homepage-redesign.css' | asset_url | stylesheet_tag }}
+<div class="fp-homepage">
+  <section class="fp-hero">
+    <svg class="fp-hero__botanical" aria-hidden="true" viewBox="0 0 120 120" focusable="false">
+      <path d="M60 118C60 80 50 50 20 20" fill="none" stroke="#7fa06e" stroke-width="2"/>
+      <ellipse cx="38" cy="48" rx="12" ry="5" transform="rotate(35 38 48)" fill="#9dbb8a"/>
+      <ellipse cx="52" cy="78" rx="12" ry="5" transform="rotate(-30 52 78)" fill="#9dbb8a"/>
+      <circle cx="20" cy="20" r="12" fill="#f3b6d6"/>
+      <circle cx="20" cy="20" r="5" fill="#d02a94"/>
+    </svg>
+    <div class="fp-hero__container">
+      <div class="fp-hero__content">
+        {% if section.settings.eyebrow != blank %}<p class="fp-eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+        <h1 class="fp-hero__title">{{ section.settings.title | escape }}</h1>
+        <div class="fp-hero__text">{{ section.settings.text | escape }}</div>
+        {% if section.settings.button_label != blank %}<div class="fp-hero__actions"><a class="fp-button" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}</a></div>{% endif %}
+      </div>
+      <div class="fp-hero__media">
+        {% if section.settings.image != blank %}{{ section.settings.image | image_url: width: 900 | image_tag: class: 'fp-hero__image', widths: '360, 540, 720, 900', sizes: '(min-width: 990px) 380px, 80vw', loading: 'eager', alt: section.settings.image.alt | default: 'Dahlias blooming in rows on the Flower Petaler farm' }}{% else %}<img class="fp-hero__image" src="{{ '838a265ee3d719f22244dfc38c95af91.jpg' | asset_url }}" width="600" height="800" fetchpriority="high" alt="Dahlias blooming in rows on the Flower Petaler farm">{% endif %}
+        {% if section.settings.flower_left != blank %}{{ section.settings.flower_left | image_url: width: 320 | image_tag: class: 'fp-hero__flower fp-hero__flower--left', widths: '150, 240, 320', sizes: '150px', loading: 'eager', alt: section.settings.flower_left.alt | default: 'Magenta dahlia bloom' }}{% else %}<img class="fp-hero__flower fp-hero__flower--left" src="{{ 'ad4a89db2759baf7d3bc09688c19d09d.jpg' | asset_url }}" width="150" height="150" alt="Magenta dahlia bloom">{% endif %}
+        {% if section.settings.flower_right != blank %}{{ section.settings.flower_right | image_url: width: 260 | image_tag: class: 'fp-hero__flower fp-hero__flower--right', widths: '120, 200, 260', sizes: '120px', loading: 'eager', alt: section.settings.flower_right.alt | default: 'Cream dahlia bloom' }}{% else %}<img class="fp-hero__flower fp-hero__flower--right" src="{{ '8879bda473c4ab26fc0322a0f4b72f01.jpg' | asset_url }}" width="120" height="120" alt="Cream dahlia bloom">{% endif %}
+      </div>
+    </div>
+  </section>
+</div>
+{% schema %}
+{"name":"Home hero","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Fresh from our dahlia field"},{"type":"text","id":"title","label":"Heading","default":"Welcome to the farm!"},{"type":"textarea","id":"text","label":"Text","default":"Here is a sneak peek at what we grow — 340 varieties of dahlia tubers, hand-dug and labeled with love on our farm."},{"type":"image_picker","id":"image","label":"Hero image"},{"type":"image_picker","id":"flower_left","label":"Left flower image"},{"type":"image_picker","id":"flower_right","label":"Right flower image"},{"type":"text","id":"button_label","label":"Button label","default":"Shop Now"},{"type":"url","id":"button_link","label":"Button link"}],"presets":[{"name":"Home hero"}]}
+{% endschema %}

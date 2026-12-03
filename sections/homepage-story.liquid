@@ -1,0 +1,13 @@
+{% comment %}
+  Home page farm story and about link.
+  @example
+  <!-- Configure the story image, copy, and link from the section settings. -->
+{% endcomment %}
+{{ 'homepage-redesign.css' | asset_url | stylesheet_tag }}
+<div class="fp-homepage"><section class="fp-story"><div class="fp-story__container">
+  {% if section.settings.image != blank %}{{ section.settings.image | image_url: width: 900 | image_tag: class: 'fp-story__image', widths: '360, 540, 720, 900', sizes: '(min-width: 990px) 420px, 90vw', loading: 'lazy', alt: section.settings.image.alt | default: 'Dahlia plants in bloom on the farm' }}{% else %}<img class="fp-story__image" src="{{ '4367adca377e19569fae09978cc55c27.jpg' | asset_url }}" width="600" height="800" loading="lazy" alt="Dahlia plants in bloom on the farm">{% endif %}
+  <div class="fp-story__content"><p class="fp-eyebrow">{{ section.settings.eyebrow | escape }}</p><h2 class="fp-story__title">{{ section.settings.title | escape }}</h2><div class="fp-story__text">{{ section.settings.text }}</div><a class="fp-button fp-button--secondary" href="{{ section.settings.link }}">{{ section.settings.link_label | escape }}</a></div>
+</div></section></div>
+{% schema %}
+{"name":"Home story","settings":[{"type":"image_picker","id":"image","label":"Story image"},{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Our story"},{"type":"text","id":"title","label":"Heading","default":"From our field to your garden"},{"type":"richtext","id":"text","label":"Story text","default":"<p>Flower Petaler began with a few rows of dahlias and a lot of love. Today our field bursts with hundreds of varieties, and every bloom you see in our photos was grown right here on the farm.</p><p>Each autumn we dig, wash, divide and label every tuber by hand, then store them carefully so they arrive healthy and ready to grow in your garden.</p>"},{"type":"text","id":"link_label","label":"Button label","default":"About Us"},{"type":"url","id":"link","label":"Button link"}],"presets":[{"name":"Home story"}]}
+{% endschema %}

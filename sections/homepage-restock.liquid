@@ -1,0 +1,13 @@
+{% comment %}
+  Restock email signup band using Shopify's customer newsletter form.
+  @example
+  <!-- Add this section where shoppers can subscribe for flower restock updates. -->
+{% endcomment %}
+{{ 'homepage-redesign.css' | asset_url | stylesheet_tag }}
+<div class="fp-homepage"><section id="restock" class="fp-restock"><div class="fp-restock__container">
+  <p class="fp-eyebrow">{{ section.settings.eyebrow | escape }}</p><h2 class="fp-restock__title">{{ section.settings.title | escape }}</h2><p class="fp-restock__description">{{ section.settings.description | escape }}</p>
+  {% form 'customer', class: 'fp-newsletter' %}<input type="hidden" name="contact[tags]" value="newsletter"><label class="fp-newsletter__label" for="FpRestockEmail-{{ section.id }}">{{ section.settings.email_label | escape }}</label><div class="fp-newsletter__fields"><input class="fp-newsletter__input" id="FpRestockEmail-{{ section.id }}" type="email" name="contact[email]" value="{{ form.email }}" placeholder="{{ section.settings.email_placeholder | escape }}" autocomplete="email" required aria-required="true"><button class="fp-newsletter__submit" type="submit">{{ section.settings.button_label | escape }}</button></div>{% if form.posted_successfully? %}<p class="fp-newsletter__message" role="status">{{ 'newsletter.success' | t }}</p>{% elsif form.errors %}<div class="fp-newsletter__message" role="alert">{{ form.errors | default_errors }}</div>{% endif %}{% endform %}
+</div></section></div>
+{% schema %}
+{"name":"Home restock signup","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Don't miss a bloom"},{"type":"text","id":"title","label":"Heading","default":"Be first to know when tubers restock"},{"type":"textarea","id":"description","label":"Description","default":"Popular varieties sell out fast. Join our list and we'll email you before spring tubers go live."},{"type":"text","id":"email_label","label":"Email label","default":"Email address"},{"type":"text","id":"email_placeholder","label":"Email placeholder","default":"you@example.com"},{"type":"text","id":"button_label","label":"Button label","default":"Notify me"}],"presets":[{"name":"Home restock signup"}]}
+{% endschema %}

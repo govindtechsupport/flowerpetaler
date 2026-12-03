@@ -1,0 +1,19 @@
+{% comment %}
+  Home page farm promises, ordered and edited as individual blocks.
+  @example
+  <!-- Add one promise block for each farm benefit displayed below the hero. -->
+{% endcomment %}
+{{ 'homepage-redesign.css' | asset_url | stylesheet_tag }}
+<div class="fp-homepage"><section class="fp-promises" aria-label="Our growing promise"><div class="fp-promises__grid">
+  {% for block in section.blocks %}<div class="fp-promise" {{ block.shopify_attributes }}>
+    <span class="fp-promise__icon" aria-hidden="true">{% case block.settings.icon %}
+      {% when 'flower' %}<svg viewBox="0 0 48 48"><g fill="#f7c6e0"><ellipse cx="24" cy="12" rx="6" ry="10"/><ellipse cx="24" cy="12" rx="6" ry="10" transform="rotate(72 24 24)"/><ellipse cx="24" cy="12" rx="6" ry="10" transform="rotate(144 24 24)"/><ellipse cx="24" cy="12" rx="6" ry="10" transform="rotate(216 24 24)"/><ellipse cx="24" cy="12" rx="6" ry="10" transform="rotate(288 24 24)"/></g><circle cx="24" cy="24" r="5" fill="#d02a94"/></svg>
+      {% when 'leaf' %}<svg viewBox="0 0 48 48" fill="none" stroke="#d02a94" stroke-width="2"><path d="M24 44V22M24 30c-8 0-13-5-13-12 7 0 13 5 13 12Zm0-6c0-8 5-14 13-14 0 8-5 14-13 14Z" fill="#f7c6e0"/></svg>
+      {% when 'box' %}<svg viewBox="0 0 48 48" fill="none" stroke="#d02a94" stroke-width="2"><path d="m8 18 16-8 16 8v18l-16 8-16-8zM8 18l16 8 16-8M24 26v18" fill="#fce8f3"/></svg>
+      {% else %}<svg viewBox="0 0 48 48" fill="#f7c6e0" stroke="#d02a94" stroke-width="2"><path d="M24 40S8 30 8 18a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 12-16 22-16 22Z"/></svg>
+    {% endcase %}</span><strong class="fp-promise__title">{{ block.settings.title | escape }}</strong><span class="fp-promise__text">{{ block.settings.text | escape }}</span>
+  </div>{% endfor %}
+</div></section></div>
+{% schema %}
+{"name":"Home promises","blocks":[{"type":"promise","name":"Promise","settings":[{"type":"select","id":"icon","label":"Icon","options":[{"value":"flower","label":"Flower"},{"value":"leaf","label":"Leaf"},{"value":"box","label":"Box"},{"value":"heart","label":"Heart"}],"default":"flower"},{"type":"text","id":"title","label":"Title","default":"Grown on our farm"},{"type":"text","id":"text","label":"Text","default":"Family-grown, season after season"}]}],"max_blocks":8,"presets":[{"name":"Home promises","blocks":[{"type":"promise"},{"type":"promise"},{"type":"promise"},{"type":"promise"}]}]}
+{% endschema %}

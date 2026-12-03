@@ -1,0 +1,38 @@
+.contact-page-banner{position:relative;overflow:hidden;background:var(--fp-peach-pale,#fff6f2)}
+.contact-page-banner__content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;width:min(100%,1200px);margin-inline:auto;padding:28px 24px 56px;text-align:center}
+.contact-page-banner__breadcrumb{display:flex;align-self:stretch;gap:8px;margin-block-end:18px;color:var(--fp-muted,#5c5c5c);font-size:14px;text-align:start}
+.contact-page-banner__breadcrumb a{color:inherit}
+.contact-page-banner__eyebrow{margin:0}
+.contact-page-banner h1{margin:0px 0 0;color:var(--heading-color,#1c1c1c);font-family:var(--font-heading-family,'Figtree',sans-serif);font-size:clamp(36px,5vw,54px);font-weight:700;line-height:1}
+.contact-page-banner__description{max-width:600px;margin:0;color:inherit;font:inherit;line-height:inherit}
+.contact-page-banner .rich-text{position:relative;z-index:1;background:transparent}
+.contact-page-banner__flower{position:absolute;z-index:0;opacity:.45;pointer-events:none}
+.contact-page-banner__flower--right{top:28px;right:6%;width:200px;height:200px}
+.contact-page-banner__flower--left{bottom:-30px;left:4%;width:120px;height:120px}
+.contact-page-banner__eyebrow{position:relative;z-index:1;margin:20px auto 0;text-align:center}
+.contact-page-banner .rich-text__wrapper{padding-top:0}
+.contact-page-banner .rich-text__heading{font-family:var(--font-heading-family,'Figtree',sans-serif);font-weight:700;letter-spacing:0}
+.contact-page-banner .rich-text__text{max-width:1200px;margin-inline:auto;text-align:start;color:var(--fp-muted,#5c5c5c);font:inherit}
+.contact-page-banner .rich-text__text p{margin:0}
+.fcs-contact-inner>div{gap:clamp(24px,5vw,64px);padding:0;background:transparent}
+.fcs-contact-wrapper .fcs-contact-content-column,.fcs-contact-form-column form{border:1px solid var(--fp-border,#f3d6e7);border-radius:20px;background:#fff;box-shadow:0 10px 30px rgb(30 30 30 / 6%)}
+.fcs-contact-wrapper .fcs-contact-content-column{min-height:0;padding:clamp(24px,4vw,42px);gap:28px}
+.fcs-contact-wrapper .fcs-contact-content-column h2{font-family:var(--font-heading-family,'Figtree',sans-serif);line-height:1.1}
+.fcs-contact-wrapper .fcs-subtitle{color:var(--fp-pink,#d02a94);font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.fcs-contact-wrapper .fcs-title{color:var(--heading-color,#1c1c1c);font-size:clamp(28px,3.5vw,40px);font-weight:700}
+.fcs-contact-wrapper .fcs-title span{color:var(--fp-pink,#d02a94)}
+.fcs-contact-wrapper .fcs-contact-content-column p{color:var(--fp-copy,#4a4a4a);font-size:16px;line-height:1.6}
+.fcs-contact-wrapper .contact-links{display:flex;flex-direction:column;gap:14px}
+.fcs-contact-wrapper .contact-links li:not(:last-child){margin:0}
+.fcs-contact-wrapper .contact-links a{align-items:center;gap:12px;color:var(--text-color);font-size:15px;font-weight:600}
+.fcs-contact-wrapper .contact-links svg{width:20px;height:20px;margin:0;fill:var(--fp-pink,#d02a94)}
+.fcs-contact-wrapper .social-links{margin-top:0}
+.fcs-contact-wrapper .social-links li{padding:11px;background:var(--fp-pink,#d02a94)}
+.fcs-contact-form-column form{gap:22px;padding:clamp(24px,4vw,42px)}
+.fcs-contact-form-column form input,.fcs-contact-form-column form textarea{padding:14px 16px;border:1px solid #e7d7e0;border-radius:10px;background:#fff;color:var(--fp-ink,#1e1e1e);font:inherit}
+.fcs-contact-form-column form input::placeholder,.fcs-contact-form-column form textarea::placeholder{font:inherit;color:#817881;opacity:1}
+.fcs-contact-form-column form input:focus,.fcs-contact-form-column form textarea:focus{border-color:var(--fp-pink,#d02a94);box-shadow:0 0 0 3px rgb(208 42 148 / 12%)}
+.fcs-contact-form-column .form-submit-btn-wrapper{justify-content:flex-start}
+.fcs-contact-form-column .form-submit-btn{min-height:50px;padding:14px 30px;border-color:var(--fp-pink,#d02a94);background:var(--fp-pink,#d02a94);font:inherit;font-weight:700}
+.fcs-contact-form-column .form-submit-btn:hover{background:var(--fp-pink-dark,#a81f77);color:#fff}
+@media screen and (max-width:767px){.contact-page-banner__flower--right{right:-40px;width:150px;height:150px}.contact-page-banner__flower--left{left:-35px;width:95px;height:95px}.fcs-contact-inner>div{padding:0 20px}.fcs-contact-form-column form{padding:24px}.fcs-contact-wrapper .fcs-contact-content-column{padding:24px}}.fcs-contact-wrapper { background: transparent; }

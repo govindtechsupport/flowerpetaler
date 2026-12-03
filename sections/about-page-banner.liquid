@@ -1,0 +1,18 @@
+{% comment %}
+  About page banner matching the collection page hero treatment.
+{% endcomment %}
+{{ 'homepage-redesign.css' | asset_url | stylesheet_tag }}
+{{ 'about-page.css' | asset_url | stylesheet_tag }}
+<section class="about-page-banner fp-homepage">
+  <svg class="about-page-banner__flower about-page-banner__flower--right" aria-hidden="true" viewBox="0 0 48 48"><g fill="#f7c6e0">{% for angle in (0..11) %}<ellipse cx="24" cy="10" rx="4.5" ry="9" transform="rotate({{ angle | times: 30 }} 24 24)"/>{% endfor %}</g><circle cx="24" cy="24" r="4" fill="#d02a94"/></svg>
+  <svg class="about-page-banner__flower about-page-banner__flower--left" aria-hidden="true" viewBox="0 0 48 48"><g fill="#f7c6e0">{% for angle in (0..5) %}<ellipse cx="24" cy="10" rx="5" ry="10" transform="rotate({{ angle | times: 60 }} 24 24)"/>{% endfor %}</g><circle cx="24" cy="24" r="4" fill="#d02a94"/></svg>
+  <div class="about-page-banner__content">
+    <nav class="about-page-banner__breadcrumb" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.title | escape }}</span></nav>
+    <p class="fp-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    <h1>{{ section.settings.title | escape }}</h1>
+    {% if section.settings.description != blank %}<p class="about-page-banner__description">{{ section.settings.description | escape }}</p>{% endif %}
+  </div>
+</section>
+{% schema %}
+{"name":"About page banner","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Our story"},{"type":"text","id":"title","label":"Heading","default":"About Us"},{"type":"textarea","id":"description","label":"Description","default":"Flowers grown with care, from our family farm to your garden."}],"presets":[{"name":"About page banner"}]}
+{% endschema %}

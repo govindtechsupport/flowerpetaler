@@ -10,11 +10,11 @@
 {
   "sections": {
     "banner": {
-      "type": "main-collection-banner",
+      "type": "collection-all-banner",
       "settings": {
-        "show_collection_description": true,
-        "show_collection_image": false,
-        "color_scheme": "scheme-1"
+        "eyebrow": "Our collection",
+        "title": "Dahlia Tubers",
+        "description": "340 farm-grown varieties to fill your garden with color. Tap “Notify me” on any coming-soon bloom to hear the moment it’s back."
       }
     },
     "product-grid": {
