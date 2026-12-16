@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
     "sections":  {
                      "banner":  {
@@ -5,7 +14,7 @@
                                     "settings":  {
                                                      "eyebrow":  "Our collection",
                                                      "title":  "Dahlia Tubers",
-                                                     "description":  "340 farm-grown varieties to fill your garden with color. Tap \"Notify me\" on any coming-soon bloom to hear the moment it\u0027s back."
+                                                     "description":  "340 farm-grown varieties to fill your garden with color."
                                                  }
                                 },
                      "rich_text_UiipkH":  {

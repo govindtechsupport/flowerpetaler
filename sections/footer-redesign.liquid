@@ -16,12 +16,13 @@
       <a href="/collections/csa-summer-flower-subscription">CSA Summer Flower Subscription</a>
     </nav>
 
-    <nav class="fp-footer__nav" aria-label="Info">
-      <h2>Info</h2>
-      <a href="/pages/shipping">Shipping</a>
+    <nav class="fp-footer__nav" aria-label="Policies">
+      <h2>Policies</h2>
+      <a href="{{ shop.shipping_policy.url | default: '/policies/shipping-policy' }}">Shipping</a>
+      <a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}">Refund Policy</a>
       <a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}">Terms &amp; Conditions</a>
       <a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">Privacy Policy</a>
-      <a href="{{ routes.contact_url }}">Contact</a>
+      <a href="/policies/contact-information">Contact Information</a>
     </nav>
 
     <div class="fp-footer__subscribe">

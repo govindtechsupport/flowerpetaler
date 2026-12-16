@@ -364,6 +364,25 @@
     }
   },
   "sections": {
+    "collection_picks": {
+      "name": "Collection picks",
+      "settings": {
+        "eyebrow": { "label": "Eyebrow" },
+        "title": { "label": "Heading" },
+        "description": { "label": "Description" },
+        "button_label": { "label": "Button label" },
+        "button_link": { "label": "Button link" }
+      },
+      "blocks": {
+        "product": {
+          "name": "Product",
+          "settings": {
+            "product": { "label": "Product" }
+          }
+        }
+      },
+      "presets": { "name": "Collection picks" }
+    },
     "all": {
       "animation": {
         "content": "Animations",

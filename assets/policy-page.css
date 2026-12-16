@@ -1,0 +1,156 @@
+/* Flower Petaler policy pages (/policies/*): Shopify-rendered markup restyled to match the redesign banners and cards. */
+.content-for-layout .shopify-policy__container {
+  --fp-ink:#1e1e1e;
+  --fp-copy:#4a4a4a;
+  --fp-muted:#5c5c5c;
+  --fp-pink:#d02a94;
+  --fp-pink-dark:#a81f77;
+  --fp-pink-pale:#fce8f3;
+  --fp-peach-pale:#fff6f2;
+  --fp-border:#f3d6e7;
+  max-width:none;
+  margin:0;
+  padding:0 0 clamp(56px,8vw,96px);
+  background:#fff;
+  color:var(--fp-copy);
+  font-family:var(--font-body-family);
+  font-size:16px;
+  line-height:1.7
+}
+
+/* Banner: mirrors .about-page-banner / .contact-page-banner */
+.content-for-layout .shopify-policy__title {
+  position:relative;
+  overflow:hidden;
+  margin:0;
+  padding:clamp(48px,7vw,80px) 24px clamp(56px,7vw,88px);
+  background:var(--fp-peach-pale);
+  text-align:center
+}
+.content-for-layout .shopify-policy__title::before,
+.content-for-layout .shopify-policy__title::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  opacity:.45;
+  pointer-events:none;
+  background:no-repeat center/contain
+}
+.content-for-layout .shopify-policy__title::before {
+  inset-block-start:28px;
+  inset-inline-end:6%;
+  width:200px;
+  height:200px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='%23f7c6e0'%3E%3Cellipse cx='24' cy='10' rx='4.5' ry='9'/%3E%3Cellipse cx='24' cy='10' rx='4.5' ry='9' transform='rotate(30 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='4.5' ry='9' transform='rotate(60 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='4.5' ry='9' transform='rotate(90 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='4.5' ry='9' transform='rotate(120 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='4.5' ry='9' transform='rotate(150 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='4.5' ry='9' transform='rotate(180 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='4.5' ry='9' transform='rotate(210 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='4.5' ry='9' transform='rotate(240 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='4.5' ry='9' transform='rotate(270 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='4.5' ry='9' transform='rotate(300 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='4.5' ry='9' transform='rotate(330 24 24)'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='4' fill='%23d02a94'/%3E%3C/svg%3E")
+}
+.content-for-layout .shopify-policy__title::after {
+  inset-block-end:-30px;
+  inset-inline-start:4%;
+  width:120px;
+  height:120px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='%23f7c6e0'%3E%3Cellipse cx='24' cy='10' rx='5' ry='10'/%3E%3Cellipse cx='24' cy='10' rx='5' ry='10' transform='rotate(60 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='5' ry='10' transform='rotate(120 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='5' ry='10' transform='rotate(180 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='5' ry='10' transform='rotate(240 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='5' ry='10' transform='rotate(300 24 24)'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='4' fill='%23d02a94'/%3E%3C/svg%3E")
+}
+.content-for-layout .shopify-policy__title h1 {
+  position:relative;
+  z-index:1;
+  max-width:900px;
+  margin:0 auto;
+  color:var(--heading-color,#1c1c1c);
+  font-family:var(--font-heading-family);
+  font-size:clamp(36px,5vw,54px);
+  font-weight:700;
+  letter-spacing:0;
+  line-height:1.05;
+  overflow-wrap:anywhere
+}
+
+/* Content card */
+.content-for-layout .shopify-policy__body {
+  position:relative;
+  z-index:1;
+  width:min(100% - 48px,860px);
+  min-width:0;
+  margin:clamp(-40px,-4vw,-24px) auto 0;
+  padding:clamp(24px,5vw,56px);
+  border:1px solid var(--fp-border);
+  border-radius:20px;
+  background:#fff;
+  box-shadow:0 10px 30px rgb(30 30 30 / 6%);
+  overflow-wrap:anywhere
+}
+.content-for-layout .shopify-policy__body .rte {
+  color:var(--fp-copy);
+  font-size:16px;
+  line-height:1.7
+}
+.content-for-layout .shopify-policy__body :is(h1,h2,h3,h4,h5,h6) {
+  margin:1.8em 0 .6em;
+  color:var(--heading-color,#1c1c1c);
+  font-family:var(--font-heading-family);
+  font-weight:700;
+  letter-spacing:0;
+  line-height:1.2
+}
+.content-for-layout .shopify-policy__body :is(h1,h2) { font-size:clamp(24px,2.6vw,30px) }
+.content-for-layout .shopify-policy__body h3 { font-size:clamp(20px,2.2vw,24px) }
+.content-for-layout .shopify-policy__body :is(h4,h5,h6) { font-size:18px }
+.content-for-layout .shopify-policy__body .rte > :first-child { margin-block-start:0 }
+.content-for-layout .shopify-policy__body p { margin:0 0 1.1em }
+.content-for-layout .shopify-policy__body :is(ul,ol) {
+  margin:0 0 1.2em;
+  padding-inline-start:1.4em
+}
+.content-for-layout .shopify-policy__body li { margin-block-end:.45em }
+.content-for-layout .shopify-policy__body li::marker { color:var(--fp-pink) }
+.content-for-layout .shopify-policy__body strong { color:var(--fp-ink) }
+.content-for-layout .shopify-policy__body a {
+  color:var(--fp-pink);
+  font-weight:600;
+  text-decoration:underline;
+  text-underline-offset:.2em;
+  transition:color var(--duration-short,.1s) ease
+}
+.content-for-layout .shopify-policy__body a:hover { color:var(--fp-pink-dark) }
+.content-for-layout .shopify-policy__body a:focus-visible {
+  outline:2px solid var(--fp-pink);
+  outline-offset:2px;
+  border-radius:2px
+}
+.content-for-layout .shopify-policy__body hr {
+  margin:2em 0;
+  border:0;
+  border-block-start:1px solid var(--fp-border)
+}
+.content-for-layout .shopify-policy__body table {
+  display:block;
+  width:100%;
+  max-width:100%;
+  margin:0 0 1.4em;
+  overflow-x:auto;
+  border-collapse:collapse
+}
+.content-for-layout .shopify-policy__body :is(th,td) {
+  padding:10px 14px;
+  border:1px solid var(--fp-border);
+  text-align:start;
+  vertical-align:top
+}
+.content-for-layout .shopify-policy__body th {
+  background:var(--fp-pink-pale);
+  color:var(--fp-ink);
+  font-weight:700
+}
+.content-for-layout .shopify-policy__body img {
+  max-width:100%;
+  height:auto
+}
+
+@media screen and (max-width:767px) {
+  .content-for-layout .shopify-policy__title::before { inset-inline-end:-40px; width:150px; height:150px }
+  .content-for-layout .shopify-policy__title::after { inset-inline-start:-35px; width:95px; height:95px }
+  .content-for-layout .shopify-policy__body { width:calc(100% - 40px); border-radius:16px }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .content-for-layout .shopify-policy__body a { transition:none }
+}

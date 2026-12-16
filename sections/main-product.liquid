@@ -155,14 +155,15 @@
               <div class="product-additional-info">
                 {% assign hybridizer = product.metafields.custom.hybridizer %}
                 {% assign height = product.metafields.custom.height %}
-                {% assign size = product.metafields.custom.size %}
+                {% # Bracket lookup: `custom.size` returns a count (0) when no size metafield is set. %}
+                {% assign size = product.metafields.custom['size'] %}
                 {% assign form = product.metafields.custom.form %}
                 {% assign color = product.metafields.custom.color %}
 
                 {% if color != blank %}
                   <p><strong>Color:</strong> {{ color }}</p>
                 {% endif %}
-                {% if size != blank %}
+                {% if size.value != blank %}
                   <p><strong>Size:</strong> {{ size }}</p>
                 {% endif %}
                 {% if height != blank %}
@@ -230,11 +231,7 @@
                   {%- endif -%}
                 </p>
               {%- when 'description' -%}
-                {%- if product.description != blank -%}
-                  <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
-                    {{ product.description }}
-                  </div>
-                {%- endif -%}
+                {%- comment -%} Rendered full width below the product row. {%- endcomment -%}
               {%- when 'sku' -%}
                 <p
                   class="product__sku{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.sku.size == 0 %} visibility-hidden{% endif %}"
@@ -515,6 +512,13 @@
               {%- when 'variant_picker' -%}
                 {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
               {%- when 'buy_buttons' -%}
+                {%- assign description_block = section.blocks | where: 'type', 'description' | first -%}
+                {%- if description_block.settings.show_preview and product.description != blank -%}
+                  <div class="product__description-preview quick-add-hidden">
+                    <p>{{ product.description | replace: '<', ' <' | strip_html | truncatewords: 30 }}</p>
+                    <a class="link" href="#ProductDescription-{{ section.id }}">{{ 'products.product.view_full_details' | t }}</a>
+                  </div>
+                {%- endif -%}
                 {%- render 'buy-buttons',
                   block: block,
                   product: product,
@@ -747,6 +751,16 @@
         </section>
       </div>
     </div>
+
+    {%- if product.description != blank -%}
+      {%- assign description_blocks = section.blocks | where: 'type', 'description' -%}
+      {%- for block in description_blocks -%}
+        <div id="ProductDescription-{{ section.id }}" class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
+          <h2 class="product__description-heading">{{ 'products.product.description' | t }}</h2>
+          {{ product.description }}
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
 
     {% render 'product-media-modal', variant_images: variant_images %}
 
@@ -995,7 +1009,15 @@
     {
       "type": "description",
       "name": "t:sections.main-product.blocks.description.name",
-      "limit": 1
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_preview",
+          "default": true,
+          "label": "Show short preview above Add to cart"
+        }
+      ]
     },
     {
       "type": "share",

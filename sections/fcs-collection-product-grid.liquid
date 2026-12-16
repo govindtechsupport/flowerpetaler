@@ -79,6 +79,11 @@
 <div class="fcs-product-quickview-wrapper"></div>
 
 
+{% comment %} Loads before the filter script and before first paint, so the grid does not flash in mixed order. {% endcomment %}
+{% # theme-check-disable ParserBlockingScript %}
+<script src="{{ 'collection-stock-order.js' | asset_url }}"></script>
+{% # theme-check-enable ParserBlockingScript %}
+
 <!-- ============================================================= -->
 <!-- =================    EXISTING FILTER SCRIPT   =============== -->
 <!-- ============================================================= -->
@@ -164,6 +169,7 @@
       document.querySelector('.fcs-filter-bg')?.classList.remove('fcs-mob-filter-active', 'open');
 
       rebind();
+      await window.fcsStockOrder.apply(realParams);
     }
 
     function pushPrettyURL(prettyParams, realParams) {
@@ -240,103 +246,11 @@
         syncFormFromPrettyParams(prettyParams);
         const realParams = realParamsFromPretty(prettyParams);
         try { await render(realParams); } catch (e) { console.error(e); }
+      } else {
+        await window.fcsStockOrder.apply(prettyParams);
       }
     })();
   })();
 </script>
 
 
-<!-- ============================================================= -->
-<!-- =====================   LOAD MORE SCRIPT   =================== -->
-<!-- ============================================================= -->
-
-<script>
-document.addEventListener('click', async function(e) {
-  const btn = e.target.closest('#fcs-load-more');
-  if (!btn) return;
-
-  btn.classList.add('loading');
-  const url = btn.dataset.nextUrl;
-  if (!url) return;
-
-  // FIX: do NOT append window.location.search — paginate.next.url already contains filters
-  const fetchUrl = url;
-
-  const res = await fetch(fetchUrl, {
-    headers: { 'X-Requested-With': 'XMLHttpRequest' }
-  });
-  const html = await res.text();
-
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(html, 'text/html');
-
-  // Extract new product items
-  const newGrid = doc.querySelector('#product-grid');
-  const newItems = newGrid ? Array.from(newGrid.children) : [];
-
-  const grid = document.getElementById('product-grid');
-  newItems.forEach(item => grid.appendChild(item));
-
-  // update load more button
-  const newBtn = doc.querySelector('#fcs-load-more');
-  if (newBtn) {
-    btn.dataset.nextUrl = newBtn.dataset.nextUrl;
-    btn.classList.remove('loading');
-  } else {
-    btn.remove();
-  }
-});
-</script>
-
-<script>
-let isLoading = false;
-
-async function loadMoreProducts() {
-  if (isLoading) return;
-  const btn = document.querySelector('#fcs-load-more');
-  if (!btn) return; // no more pages
-
-  const url = btn.dataset.nextUrl;
-  if (!url) return;
-
-  isLoading = true;
-
-  const res = await fetch(url, {
-    headers: { 'X-Requested-With': 'XMLHttpRequest' }
-  });
-  const html = await res.text();
-
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(html, 'text/html');
-
-  // New items
-  const newGrid = doc.querySelector('#product-grid');
-  const newItems = newGrid ? Array.from(newGrid.children) : [];
-
-  // Append
-  const grid = document.querySelector('#product-grid');
-  newItems.forEach(item => grid.appendChild(item));
-
-  // Update next URL
-  const newBtn = doc.querySelector('#fcs-load-more');
-  if (newBtn) {
-    btn.dataset.nextUrl = newBtn.dataset.nextUrl;
-  } else {
-    btn.remove(); // no more pages
-  }
-
-  isLoading = false;
-}
-
-// Scroll listener
-window.addEventListener('scroll', () => {
-  const btn = document.querySelector('#fcs-load-more');
-  if (!btn) return; // no more pages
-
-  const rect = btn.getBoundingClientRect();
-  // Trigger load when button is almost visible
-  if (rect.top < window.innerHeight + 200) {
-    loadMoreProducts();
-  }
-});
-</script>

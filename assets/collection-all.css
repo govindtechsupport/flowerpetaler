@@ -21,3 +21,5 @@
 .fp-collection-layout .fcs-filter-wrapper .fcs-filter-body{padding:0 0 16px}
 .fp-collection-layout .fcs-load-more-btn{display:block;margin:32px auto 0}
 @media screen and (max-width:767px){.fp-collection-hero__content{padding-inline:24px}.fp-collection-layout .fcs-collection-sidebar{padding:0;border:0;border-radius:0;box-shadow:none}}
+
+.fp-collection-hero.fp-homepage{background:#fff6f2}

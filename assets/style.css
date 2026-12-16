@@ -612,17 +612,14 @@ body.fcs-quickview-active {
 }
 @media screen and (min-width: 750px) {
     .product.product--large .grid__item.product__media-wrapper ul.product__media-list>li.product__media-item:not(:first-child) {
-        border: 1px solid #dfdede;
+        border: 0;
         display: flex;
         align-items: center;
         justify-content: center;
         max-width: 120px !important;
         border-radius: 4px;
         overflow: hidden;
-        padding: 4px;
-    }
-    .product.product--large .grid__item.product__media-wrapper ul.product__media-list>li.product__media-item:not(:first-child):hover {
-        border-color: var(--primary-color);
+        padding: 0;
     }
 }
 @media screen and (max-width: 400px) {

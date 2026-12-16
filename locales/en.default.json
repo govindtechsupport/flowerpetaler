@@ -276,6 +276,9 @@
     }
   },
   "sections": {
+    "collection_picks": {
+      "empty": "Choose up to 3 products in the section settings."
+    },
     "announcements": {
       "previous_announcement": "Previous announcement",
       "next_announcement": "Next announcement",

@@ -1,0 +1,132 @@
+{% comment %}
+  Collection page product picks.
+  Shows up to 3 merchant-selected products as cards, one product per block.
+  @example
+  <!-- Used by templates/page.collection.json. Add "Product" blocks and pick a product in each. -->
+{% endcomment %}
+{{ 'homepage-redesign.css' | asset_url | stylesheet_tag }}
+<div class="fp-homepage">
+  <section class="collection-picks">
+    <div class="collection-picks__container page-width">
+      {% if section.settings.title != blank or section.settings.eyebrow != blank or section.settings.description != blank %}
+        <header class="fp-section__heading">
+          {% if section.settings.eyebrow != blank %}<p class="fp-eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+          {% if section.settings.title != blank %}<h2>{{ section.settings.title | escape }}</h2>{% endif %}
+          {% if section.settings.description != blank %}<p class="fp-section__description">{{ section.settings.description | escape }}</p>{% endif %}
+        </header>
+      {% endif %}
+
+      {% liquid
+        # Collect only blocks that have a product chosen
+        assign picked_count = 0
+        for block in section.blocks
+          if block.settings.product != blank
+            assign picked_count = picked_count | plus: 1
+          endif
+        endfor
+      %}
+
+      {% if picked_count > 0 %}
+        <ul class="collection-picks__grid" role="list">
+          {% for block in section.blocks %}
+            {% if block.settings.product != blank %}
+              <li class="collection-picks__item" {{ block.shopify_attributes }}>
+                {% render 'homepage-product-card', product: block.settings.product %}
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      {% elsif request.design_mode %}
+        <p class="collection-picks__empty">{{ 'sections.collection_picks.empty' | t }}</p>
+      {% endif %}
+
+      {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+        <div class="fp-featured__footer">
+          <a class="fp-button" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+</div>
+
+{% stylesheet %}
+  .collection-picks .collection-picks__container {
+    padding-block: 36px 80px;
+  }
+
+  .collection-picks .fp-section__heading {
+    margin-block-end: 28px;
+  }
+
+  .collection-picks__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .collection-picks__item {
+    display: flex;
+    min-width: 0;
+  }
+
+  .collection-picks__item .fp-product-card {
+    width: 100%;
+  }
+
+  .collection-picks__empty {
+    margin: 0 0 40px;
+    text-align: center;
+  }
+
+  @media screen and (max-width: 989px) {
+    .collection-picks__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+
+  @media screen and (max-width: 549px) {
+    .collection-picks__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.collection_picks.name",
+  "tag": "section",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:sections.collection_picks.settings.eyebrow.label", "default": "Hand picked" },
+    { "type": "text", "id": "title", "label": "t:sections.collection_picks.settings.title.label", "default": "Our Collection" },
+    { "type": "textarea", "id": "description", "label": "t:sections.collection_picks.settings.description.label" },
+    { "type": "text", "id": "button_label", "label": "t:sections.collection_picks.settings.button_label.label" },
+    { "type": "url", "id": "button_link", "label": "t:sections.collection_picks.settings.button_link.label" }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "t:sections.collection_picks.blocks.product.name",
+      "limit": 3,
+      "settings": [
+        { "type": "product", "id": "product", "label": "t:sections.collection_picks.blocks.product.settings.product.label" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.collection_picks.presets.name",
+      "blocks": [
+        { "type": "product" },
+        { "type": "product" },
+        { "type": "product" }
+      ]
+    }
+  ]
+}
+{% endschema %}

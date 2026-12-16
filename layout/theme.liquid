@@ -305,6 +305,9 @@
       }
     </script>
     <link rel="stylesheet" href="{{ 'style.css' | asset_url }}" type="text/css">
+    {%- if request.page_type == 'policy' -%}
+      {{ 'policy-page.css' | asset_url | stylesheet_tag }}
+    {%- endif -%}
   </head>
 
   <body class="{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
