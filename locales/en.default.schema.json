@@ -997,6 +997,21 @@
         "name": "Featured product"
       }
     },
+    "footer_redesign": {
+      "name": "Footer redesign",
+      "settings": {
+        "show_social": { "label": "Show social links" },
+        "enable_follow_on_shop": { "label": "Show Follow on Shop" },
+        "payment_enable": { "label": "Show payment icons" }
+      },
+      "blocks": {
+        "brand": { "name": "Brand", "settings": { "text": { "label": "Text" } } },
+        "link_list": { "name": "Menu", "settings": { "heading": { "label": "Heading" }, "menu": { "label": "Menu" } } },
+        "policies": { "name": "Policies", "settings": { "heading": { "label": "Heading" } } },
+        "newsletter": { "name": "Email signup", "settings": { "heading": { "label": "Heading" } } }
+      },
+      "presets": { "name": "Footer redesign" }
+    },
     "footer": {
       "name": "Footer",
       "blocks": {
