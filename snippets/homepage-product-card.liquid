@@ -7,6 +7,7 @@
 {% assign card_variant = product.selected_or_first_available_variant | default: product.first_available_variant %}
 <article class="fp-product-card">
   <div class="fp-product-card__media-wrap">
+    {% render 'wishlist-app-links', linkType: 'list-product', product: product %}
     <a class="fp-product-card__media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
       {% if product.featured_media %}{{ product.featured_media | image_url: width: 600 | image_tag: widths: '240, 360, 480, 600', sizes: '(min-width: 1100px) 20vw, (min-width: 750px) 33vw, 50vw', loading: 'lazy', alt: product.featured_media.alt | default: product.title }}{% endif %}
     </a>

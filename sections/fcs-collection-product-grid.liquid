@@ -193,6 +193,15 @@
     }
 
     function rebind() {
+      try {
+	      if(typeof iWish!=='undefined'){
+	        setTimeout(function(){
+	          iWish.checkIwishColl();
+	        },1500)
+	      }
+	    } catch (error) {
+	      // console.log(error);
+	    }
       form = document.getElementById('fcs-filters');
 
       if (form) {
@@ -204,6 +213,15 @@
         form.querySelectorAll('.fcs-filter-header').forEach(header => {
           header.addEventListener('click', function () {
             this.parentElement.classList.toggle('fcs-filter-active');
+            try {
+	      if(typeof iWish!=='undefined'){
+	        setTimeout(function(){
+	          iWish.checkIwishColl();
+	        },1500)
+	      }
+	    } catch (error) {
+	      // console.log(error);
+	    }
           });
         });
       }

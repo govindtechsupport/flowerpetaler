@@ -2393,6 +2393,9 @@
             "label": "Large"
           }
         },
+        "banner_text": {
+          "label": "Text below title"
+        },
         "image_zoom": {
           "label": "Zoom",
           "options__1": {

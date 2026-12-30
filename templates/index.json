@@ -1,0 +1,190 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "home_hero": {
+      "type": "homepage-hero",
+      "settings": {
+        "eyebrow": "Fresh from our dahlia field",
+        "title": "Welcome to the farm!",
+        "text": "Here is a sneak peek at what we grow - Hundreds of varieties of dahlia tubers, hand-dug and labeled with love on our farm.",
+        "image": "shopify://shop_images/flower_petaler_banner.jpg",
+        "flower_left": "shopify://shop_images/3884.jpg",
+        "flower_right": "shopify://shop_images/3886.jpg",
+        "button_label": "Shop Now",
+        "button_link": "shopify://collections/all"
+      }
+    },
+    "home_promises": {
+      "type": "homepage-promises",
+      "blocks": {
+        "promise_1": {
+          "type": "promise",
+          "settings": {
+            "icon": "flower",
+            "title": "Hundreds of varieties",
+            "text": "Something for every garden"
+          }
+        },
+        "promise_2": {
+          "type": "promise",
+          "settings": {
+            "icon": "leaf",
+            "title": "Grown on our farm",
+            "text": "Family-grown, season after season"
+          }
+        },
+        "promise_3": {
+          "type": "promise",
+          "settings": {
+            "icon": "box",
+            "title": "Ships at planting time",
+            "text": "Timed for spring planting"
+          }
+        },
+        "promise_4": {
+          "type": "promise",
+          "settings": {
+            "icon": "heart",
+            "title": "Labeled with care",
+            "text": "Every tuber tagged by variety"
+          }
+        }
+      },
+      "block_order": [
+        "promise_1",
+        "promise_2",
+        "promise_3",
+        "promise_4"
+      ],
+      "settings": {}
+    },
+    "home_products": {
+      "type": "homepage-featured-products",
+      "settings": {
+        "eyebrow": "Blooming soon",
+        "title": "Featured Dahlias",
+        "description": "Tap “Notify me” and we'll email you the day they're ready.",
+        "collection": "featured-products",
+        "product_limit": 5,
+        "button_label": "View all dahlia tubers"
+      }
+    },
+    "home_story": {
+      "type": "homepage-story",
+      "settings": {
+        "eyebrow": "Our story",
+        "title": "From our field to your garden",
+        "text": "<p>Flower Petaler began with a few rows of dahlias and a lot of love. Today our field bursts with hundreds of varieties, and every bloom you see in our photos was grown right here on the farm.</p><p>Each autumn we dig, wash, divide and label every tuber by hand, then store them carefully so they arrive healthy and ready to grow in your garden.</p>",
+        "link_label": "About Us",
+        "link": "shopify://pages/about-us"
+      }
+    },
+    "home_restock": {
+      "type": "homepage-restock",
+      "settings": {
+        "eyebrow": "Don't miss a bloom",
+        "title": "Be first to know when tubers restock",
+        "description": "Popular varieties sell out fast. Join our list and we'll email you before spring tubers go live.",
+        "email_label": "Email address",
+        "email_placeholder": "you@example.com",
+        "button_label": "Notify me"
+      }
+    },
+    "home_articles": {
+      "type": "homepage-articles",
+      "blocks": {
+        "article_1": {
+          "type": "article",
+          "settings": {
+            "date": "October 27, 2025",
+            "title": "Multiply your dahlia collection by dividing tubers",
+            "text": "Dividing dahlia tubers is a reliable method for gardeners to increase their flower stock for free.",
+            "link": "shopify://blogs/news/multiply-your-dahlia-collection-by-dividing-tubers",
+            "link_label": "Continue reading"
+          }
+        },
+        "article_2": {
+          "type": "article",
+          "disabled": true,
+          "settings": {
+            "date": "Growing tips",
+            "title": "When and how to plant dahlia tubers",
+            "text": "Plant after your last frost, eye facing up, about 4–6 inches deep. Here's our step-by-step planting guide.",
+            "link": "shopify://blogs/news",
+            "link_label": "Continue reading"
+          }
+        },
+        "article_3": {
+          "type": "article",
+          "disabled": true,
+          "settings": {
+            "date": "Seasonal care",
+            "title": "Storing dahlia tubers over winter",
+            "text": "Lift, clean and store your tubers after the first frost so they're ready to plant again next spring.",
+            "link": "shopify://blogs/news",
+            "link_label": "Continue reading"
+          }
+        }
+      },
+      "block_order": [
+        "article_1",
+        "article_2",
+        "article_3"
+      ],
+      "settings": {
+        "eyebrow": "From the garden journal",
+        "title": "Relevant Articles",
+        "description": "In-depth information related to the dahlias"
+      }
+    },
+    "17985368243ce49e34": {
+      "type": "apps",
+      "blocks": {
+        "mst_wishlist_prime_v3_app_block_list_UbtTbe": {
+          "type": "shopify://apps/mst-wishlist-prime/blocks/v3-app-block-list/7f9269b0-1b45-4d0c-8479-faf04f05d8ac",
+          "settings": {
+            "multi_language": false,
+            "iwish_add_txt": "Add To Wishlist",
+            "iwish_added_txt": "Added To Wishlist",
+            "theme_btn_class": "",
+            "icon_position": "top-right",
+            "icon_style": "heart",
+            "iwish_add_icon_outline": "",
+            "iwish_added_icon_filled": "",
+            "text_font_size": 14,
+            "text_color": "#FFFFFF",
+            "text_color_hover": "",
+            "background_color": "#CF2A94",
+            "z_index": 2,
+            "qv_wrapper": "",
+            "qv_button": "",
+            "qv_close_button": ""
+          }
+        }
+      },
+      "block_order": [
+        "mst_wishlist_prime_v3_app_block_list_UbtTbe"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "home_hero",
+    "home_promises",
+    "home_products",
+    "home_story",
+    "home_restock",
+    "home_articles",
+    "17985368243ce49e34"
+  ]
+}

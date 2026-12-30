@@ -261,6 +261,15 @@ class FacetFiltersForm extends HTMLElement {
 
   onSubmitHandler(event) {
     event.preventDefault();
+    try {
+	      if(typeof iWish!=='undefined'){
+	        setTimeout(function(){
+	          iWish.checkIwishColl();
+	        },1500)
+	      }
+	    } catch (error) {
+	      // console.log(error);
+	    }
     const sortFilterForms = document.querySelectorAll('facet-filters-form form');
     if (event.srcElement.className == 'mobile-facets__checkbox') {
       const searchParams = this.createSearchParams(event.target.closest('form'));
@@ -284,6 +293,15 @@ class FacetFiltersForm extends HTMLElement {
 
   onActiveFilterClick(event) {
     event.preventDefault();
+    try {
+	      if(typeof iWish!=='undefined'){
+	        setTimeout(function(){
+	          iWish.checkIwishColl();
+	        },1500)
+	      }
+	    } catch (error) {
+	      // console.log(error);
+	    }
     FacetFiltersForm.toggleActiveFacets();
     const url =
       event.currentTarget.href.indexOf('?') == -1
@@ -357,6 +375,15 @@ class FacetRemove extends HTMLElement {
 
   closeFilter(event) {
     event.preventDefault();
+    try {
+	      if(typeof iWish!=='undefined'){
+	        setTimeout(function(){
+	          iWish.checkIwishColl();
+	        },1500)
+	      }
+	    } catch (error) {
+	      // console.log(error);
+	    }
     const form = this.closest('facet-filters-form') || document.querySelector('facet-filters-form');
     form.onActiveFilterClick(event);
   }
